@@ -48,6 +48,26 @@ Gio._promisify(Gio.Subprocess.prototype, 'communicate_utf8_async');
 
 const NAME_SAVE_DELAY_MS = 500;
 
+// A short profile name for a device: "FiiO K3 Analogue Stereo" → "FiiO K3".
+function shortName(description) {
+    return description.replace(/\s+(Analogue|Analog|Digital)\s+(Stereo|Mono|Surround)\b.*$/i, '').trim() || description;
+}
+
+// An icon for a device or port, from its type and names.
+function guessIcon(kindName, text, bus) {
+    if (/headset/i.test(text))
+        return 'audio-headset-symbolic';
+    if (bus === 'bluetooth' || /bluez/i.test(text))
+        return 'bluetooth-active-symbolic';
+    if (kindName === 'input')
+        return /webcam|camera|video/i.test(text) ? 'camera-web-symbolic' : 'audio-input-microphone-symbolic';
+    if (/headphone/i.test(text))
+        return 'audio-headphones-symbolic';
+    if (/hdmi|displayport/i.test(text))
+        return 'video-display-symbolic';
+    return 'speaker-box-symbolic';
+}
+
 // Connected devices of one kind from PipeWire (through pactl): one entry per port when a device has
 // several. Inputs leave out the monitors (each output's copy of what it plays). Returns {devices, error}.
 async function listDevices(kindName) {
@@ -61,13 +81,20 @@ async function listDevices(kindName) {
         for (const s of JSON.parse(out)) {
             if (s.properties?.['device.class'] === 'monitor' || s.name.endsWith('.monitor'))
                 continue;
+            // `name` and `icon` are suggestions for a new profile.
             const ports = s.ports ?? [];
+            const bus = s.properties?.['device.bus'];
+            const formFactor = s.properties?.['device.form_factor'] ?? '';
             if (ports.length <= 1) {
-                devices.push({sink: s.name, port: '', label: s.description});
+                const port = ports[0];
+                devices.push({sink: s.name, port: '', label: s.description, name: shortName(s.description),
+                    icon: guessIcon(kindName, `${s.name} ${s.description} ${formFactor} ${port?.type ?? ''} ${port?.name ?? ''}`, bus)});
                 continue;
             }
-            for (const p of ports)
-                devices.push({sink: s.name, port: p.name, label: `${s.description} — ${p.description}`});
+            for (const p of ports) {
+                devices.push({sink: s.name, port: p.name, label: `${s.description} — ${p.description}`, name: p.description,
+                    icon: guessIcon(kindName, `${s.name} ${p.type ?? ''} ${p.name}`, bus)});
+            }
         }
         return {devices, error: ''};
     } catch (e) {
@@ -169,13 +196,25 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
                 editors[editIndex]();
         };
 
+        // The first time (no output profiles yet), every connected output becomes a profile, to edit
+        // or remove rather than add one by one. Inputs start empty: their top-bar icon is optional.
+        const start = async () => {
+            if (kindName === 'output' && profiles.length === 0) {
+                const {devices} = await listDevices(kindName);
+                profiles = devices.map(d => ({name: d.name, icon: d.icon, sink: d.sink, port: d.port}));
+                if (profiles.length)
+                    save();
+            }
+            await rebuild();
+        };
+
         group.set_header_suffix(iconButton('list-add-symbolic', `Add ${kind.noun} profile`, async () => {
             const d = (await listDevices(kindName)).devices[0];
-            profiles.push({name: 'New profile', icon: ui.newIcon, sink: d?.sink ?? '', port: d?.port ?? ''});
+            profiles.push({name: d?.name ?? 'New profile', icon: d?.icon ?? ui.newIcon, sink: d?.sink ?? '', port: d?.port ?? ''});
             save();
             rebuild(profiles.length - 1);
         }));
-        rebuild();
+        start();
         return group;
     }
 

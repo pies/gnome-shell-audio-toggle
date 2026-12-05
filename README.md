@@ -8,7 +8,9 @@ microphone.
 
 - A profile is a name, a device (and port, if it has several) and an icon. The icon in the top bar
   shows the profile in use.
-- A click skips profiles whose device isn't connected. The icon is faded when the device in use is in
+- The first time the settings open, every connected output is already there as a profile, named and
+  with an icon: rename, reorder or remove them.
+- A click skips profiles whose device isn't connected, or whose port has nothing plugged in. The icon is faded when the device in use is in
   none of the profiles.
 - Outputs and inputs have separate profiles. The input icon shows only once there is an input profile.
 - Right-click opens the settings, where you add and edit profiles, and drag them into order. With no

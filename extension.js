@@ -103,6 +103,9 @@ class Toggle {
             const device = this._deviceFor(p);
             if (!device)
                 continue;
+            // A port with nothing plugged in (e.g. an empty headphone jack) is skipped like a missing device.
+            if (p.port && device.get_ports().find(sp => sp.port === p.port)?.available === false)
+                continue;
             if (p.port && device.get_port()?.port !== p.port)
                 device.change_port(p.port);
             this._mixerKind.use(this._ext.mixer, device);
