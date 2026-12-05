@@ -6,5 +6,10 @@
       <summary>Output profiles</summary>
       <description>Each profile: name, icon name, PipeWire sink name, port name (empty: keep the current port). A click switches to the next connected profile.</description>
     </key>
+    <key name="input-profiles" type="a(ssss)">
+      <default>[]</default>
+      <summary>Input profiles</summary>
+      <description>Each profile: name, icon name, PipeWire source name, port name (empty: keep the current port). The input icon shows in the top bar only when there are input profiles.</description>
+    </key>
   </schema>
 </schemalist>

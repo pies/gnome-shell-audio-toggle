@@ -1,7 +1,7 @@
 {
   "uuid": "audio-toggle@ninozaur.com",
   "name": "Clever Audio Toggle",
-  "description": "A top-bar icon that switches the audio output to the next profile on click. Right-click opens the profile settings.",
+  "description": "A top-bar icon that switches the audio output to the next profile on click, and optionally a second one for the input (microphone). Right-click opens the profile settings.",
   "settings-schema": "org.gnome.shell.extensions.ninozaur-audio-toggle",
   "shell-version": [
     "50"
