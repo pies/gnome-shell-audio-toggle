@@ -55,7 +55,8 @@ class Toggle {
         this._icon = new St.Icon({style_class: 'system-status-icon'});
         // A button of its own, so each icon has its own clicks and keyboard focus.
         this._button = new St.Button({
-            style_class: 'ninozaur-audio-toggle-icon',
+            // The theme's own top-bar button style: its highlight's size, shape and colours.
+            style_class: 'panel-button ninozaur-audio-toggle-icon',
             child: this._icon,
             can_focus: true,
             button_mask: St.ButtonMask.ONE | St.ButtonMask.THREE,

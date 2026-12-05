@@ -1,29 +1,23 @@
-/* The shared top-bar button: the icons inside have their own padding and highlight. */
+/* The shared top-bar button only holds the two icons: no border, padding or highlight of its own. */
 #panel .panel-button.ninozaur-audio-toggle {
-    padding: 0 4px;
+    border-width: 0;
+    padding: 0;
+    -natural-hpadding: 0;
+    -minimum-hpadding: 0;
 }
 
 #panel .panel-button.ninozaur-audio-toggle .panel-status-indicators-box {
     spacing: 0;
 }
 
-/* Each icon: spaced like the system icons, with its own round highlight. */
-.ninozaur-audio-toggle-icon {
-    padding: 0 6px;
-    border-radius: 99px;
+/* Each icon is a top-bar button of its own, so the theme draws its highlight like the system ones'.
+   Only the width is set here: the icons sit as close as the system ones. */
+#panel .panel-button.ninozaur-audio-toggle-icon {
+    padding: 0 3px;
 }
 
-/* The theme takes this off only for icons directly in the box; ours are inside buttons. */
+/* The theme takes this off only for icons directly in a box; ours are inside buttons. */
 #panel .panel-button .ninozaur-audio-toggle-icon .system-status-icon {
     padding: 0;
     margin: 0;
-}
-
-.ninozaur-audio-toggle-icon:hover,
-.ninozaur-audio-toggle-icon:focus {
-    background-color: rgba(255, 255, 255, 0.17);
-}
-
-.ninozaur-audio-toggle-icon:active {
-    background-color: rgba(255, 255, 255, 0.28);
 }
