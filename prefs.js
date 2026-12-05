@@ -41,7 +41,7 @@ async function listOutputs() {
         }
         return {outputs, error: ''};
     } catch (e) {
-        logError(e, 'Audio Toggle: pactl');
+        logError(e, 'Clever Audio Toggle: pactl');
         const missing = e.matches?.(GLib.SpawnError, GLib.SpawnError.NOENT);
         return {outputs: [], error: missing
             ? 'pactl is not installed, so the outputs cannot be listed. Install it (pipewire-pulse, pulseaudio-utils or libpulse) and open this window again.'

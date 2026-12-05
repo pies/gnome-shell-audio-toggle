@@ -1,4 +1,4 @@
-# Audio Toggle for GNOME Shell
+# Clever Audio Toggle for GNOME Shell
 
 A GNOME Shell extension (GNOME 50): one top-bar icon that switches the sound output to the next profile
 on each click, for example speakers ↔ headphones.

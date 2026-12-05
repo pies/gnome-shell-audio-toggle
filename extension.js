@@ -20,28 +20,30 @@ export default class AudioToggle extends Extension {
         const dir = Gio.File.new_for_path(`${this.path}/icons`);
         for (const info of dir.enumerate_children('standard::name', Gio.FileQueryInfoFlags.NONE, null))
             this._ownIcons.add(info.get_name().replace(/\.svg$/, ''));
-        this._button = new PanelMenu.Button(0.5, 'Audio Toggle', true);
+        this._button = new PanelMenu.Button(0.5, 'Clever Audio Toggle', true);
         this._icon = new St.Icon({style_class: 'system-status-icon'});
         this._button.add_child(this._icon);
-        this._button.connect('button-press-event', (_a, event) => {
-            if (event.get_button() === Clutter.BUTTON_SECONDARY)
-                this.openPreferences();
-            else
+        this._button.connectObject(
+            'button-press-event', (_a, event) => {
+                if (event.get_button() === Clutter.BUTTON_SECONDARY)
+                    this.openPreferences();
+                else
+                    this._next();
+                return Clutter.EVENT_STOP;
+            },
+            'key-press-event', (_a, event) => {
+                const key = event.get_key_symbol();
+                if (key !== Clutter.KEY_Return && key !== Clutter.KEY_KP_Enter && key !== Clutter.KEY_space)
+                    return Clutter.EVENT_PROPAGATE;
                 this._next();
-            return Clutter.EVENT_STOP;
-        });
-        this._button.connect('key-press-event', (_a, event) => {
-            const key = event.get_key_symbol();
-            if (key !== Clutter.KEY_Return && key !== Clutter.KEY_KP_Enter && key !== Clutter.KEY_space)
-                return Clutter.EVENT_PROPAGATE;
-            this._next();
-            return Clutter.EVENT_STOP;
-        });
-        this._button.connect('touch-event', (_a, event) => {
-            if (event.type() === Clutter.EventType.TOUCH_BEGIN)
-                this._next();
-            return Clutter.EVENT_STOP;
-        });
+                return Clutter.EVENT_STOP;
+            },
+            'touch-event', (_a, event) => {
+                if (event.type() === Clutter.EventType.TOUCH_BEGIN)
+                    this._next();
+                return Clutter.EVENT_STOP;
+            },
+            this);
         this._mixer.connectObject(
             'default-sink-changed', () => this._update(),
             'active-output-update', () => this._update(),
@@ -59,9 +61,11 @@ export default class AudioToggle extends Extension {
         this._settings.disconnectObject(this);
         this._mixer = null;
         this._settings = null;
+        this._button.disconnectObject(this);
+        this._icon.destroy();
+        this._icon = null;
         this._button.destroy();
         this._button = null;
-        this._icon = null;
         this._ownIcons = null;
     }
 
@@ -101,7 +105,7 @@ export default class AudioToggle extends Extension {
             this._update();
             return;
         }
-        Main.notify('Audio Toggle', 'None of the profiles’ devices is connected');
+        Main.notify('Clever Audio Toggle', 'None of the profiles’ devices is connected');
     }
 
     _update() {
@@ -115,6 +119,6 @@ export default class AudioToggle extends Extension {
         const unknown = !p && profiles.length > 0;
         this._icon.opacity = unknown ? 128 : 255;
         this._button.accessible_name = p?.name ??
-            (unknown ? 'Audio Toggle: the output in use is in no profile' : 'Audio Toggle: no profiles yet');
+            (unknown ? 'Clever Audio Toggle: the output in use is in no profile' : 'Clever Audio Toggle: no profiles yet');
     }
 }

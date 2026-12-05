@@ -1,12 +1,11 @@
 {
   "uuid": "audio-toggle@ninozaur.com",
-  "name": "Audio Toggle",
+  "name": "Clever Audio Toggle",
   "description": "A top-bar icon that switches the audio output to the next profile on click. Right-click opens the profile settings.",
   "settings-schema": "org.gnome.shell.extensions.ninozaur-audio-toggle",
   "shell-version": [
     "50"
   ],
-  "version": 1,
   "version-name": "1.0",
   "url": "https://github.com/pies/gnome-shell-audio-toggle"
 }
