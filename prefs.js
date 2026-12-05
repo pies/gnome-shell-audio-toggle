@@ -17,15 +17,43 @@ const UI = {
             'Drag a profile to change the order (or Alt+Up and Alt+Down).',
         device: 'Output',
         pactl: 'sinks',
+        // The numbered ones last.
         icons: [
             ['Headphones', 'audio-headphones-symbolic'],
-            ['Speaker box', 'speaker-box-symbolic'],
-            ['Speaker with waves', 'audio-speakers-symbolic'],
             ['Headset', 'audio-headset-symbolic'],
+            ['Earbuds', 'earbuds-symbolic'],
+            ['Speaker box', 'speaker-box-symbolic'],
+            ['Speaker pair', 'speaker-pair-symbolic'],
+            ['Tower speaker', 'tower-speaker-symbolic'],
+            ['Subwoofer', 'subwoofer-symbolic'],
+            ['Smart speaker', 'smart-speaker-symbolic'],
+            ['Soundbar', 'soundbar-symbolic'],
+            ['Laptop', 'laptop-symbolic'],
+            ['Phone', 'phone-symbolic'],
             ['Sound card', 'audio-card-symbolic'],
             ['Bluetooth', 'bluetooth-active-symbolic'],
-            ['Display', 'video-display-symbolic'],
+            ['Headphones 1', 'headphones-1-symbolic'],
+            ['Headphones 2', 'headphones-2-symbolic'],
+            ['Headphones 3', 'headphones-3-symbolic'],
+            ['Headphones 4', 'headphones-4-symbolic'],
+            ['Headphones 5', 'headphones-5-symbolic'],
+            ['Speaker box 1', 'speaker-box-1-symbolic'],
+            ['Speaker box 2', 'speaker-box-2-symbolic'],
+            ['Speaker box 3', 'speaker-box-3-symbolic'],
+            ['Speaker box 4', 'speaker-box-4-symbolic'],
+            ['Speaker box 5', 'speaker-box-5-symbolic'],
         ],
+        // When a guessed icon is already used: the next ones to try, before any other free icon.
+        similar: {
+            'audio-headphones-symbolic': ['earbuds-symbolic', 'audio-headset-symbolic',
+                'headphones-1-symbolic', 'headphones-2-symbolic', 'headphones-3-symbolic', 'headphones-4-symbolic',
+                'headphones-5-symbolic'],
+            'speaker-box-symbolic': ['speaker-pair-symbolic', 'tower-speaker-symbolic', 'soundbar-symbolic',
+                'smart-speaker-symbolic', 'subwoofer-symbolic', 'speaker-box-1-symbolic', 'speaker-box-2-symbolic',
+                'speaker-box-3-symbolic', 'speaker-box-4-symbolic', 'speaker-box-5-symbolic'],
+            'audio-headset-symbolic': ['audio-headphones-symbolic', 'earbuds-symbolic'],
+            'bluetooth-active-symbolic': ['earbuds-symbolic', 'audio-headphones-symbolic'],
+        },
         newIcon: 'speaker-box-symbolic',
     },
     input: {
@@ -35,11 +63,22 @@ const UI = {
         pactl: 'sources',
         icons: [
             ['Microphone', 'audio-input-microphone-symbolic'],
+            ['Studio microphone', 'studio-microphone-symbolic'],
+            ['Microphone on an arm', 'desk-microphone-symbolic'],
+            ['Stage microphone', 'stage-microphone-symbolic'],
             ['Headset', 'audio-headset-symbolic'],
+            ['Earbuds', 'earbuds-symbolic'],
             ['Webcam', 'camera-web-symbolic'],
-            ['Sound card', 'audio-card-symbolic'],
+            ['Laptop', 'laptop-symbolic'],
+            ['Phone', 'phone-symbolic'],
             ['Bluetooth', 'bluetooth-active-symbolic'],
+            ['Sound card', 'audio-card-symbolic'],
         ],
+        similar: {
+            'audio-input-microphone-symbolic': ['studio-microphone-symbolic', 'desk-microphone-symbolic',
+                'stage-microphone-symbolic', 'audio-headset-symbolic', 'camera-web-symbolic'],
+            'audio-headset-symbolic': ['earbuds-symbolic', 'audio-input-microphone-symbolic'],
+        },
         newIcon: 'audio-input-microphone-symbolic',
     },
 };
@@ -63,8 +102,6 @@ function guessIcon(kindName, text, bus) {
         return /webcam|camera|video/i.test(text) ? 'camera-web-symbolic' : 'audio-input-microphone-symbolic';
     if (/headphone/i.test(text))
         return 'audio-headphones-symbolic';
-    if (/hdmi|displayport/i.test(text))
-        return 'video-display-symbolic';
     return 'speaker-box-symbolic';
 }
 
@@ -104,6 +141,16 @@ async function listDevices(kindName) {
             ? 'pactl is not installed, so the devices cannot be listed. Install it (pipewire-pulse, pulseaudio-utils or libpulse) and open this window again.'
             : `Cannot list the devices: ${e.message}`};
     }
+}
+
+// Each icon is used once per list, so the top-bar icon always tells which profile is on: the
+// guessed icon if free, else a similar one, else the first free one; null when all are used.
+function pickIcon(ui, guess, used) {
+    for (const icon of [guess, ...(ui.similar[guess] ?? []), ...ui.icons.map(([, n]) => n)]) {
+        if (icon && !used.has(icon))
+            return icon;
+    }
+    return null;
 }
 
 function iconButton(icon, tooltip, onClick) {
@@ -185,6 +232,8 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
                 save,
                 saveSoon,
                 move,
+                // Icons the other profiles in this list use.
+                iconsTaken: p => new Set(profiles.filter(x => x !== p).map(x => x.icon)),
                 remove: () => {
                     profiles.splice(i, 1);
                     save();
@@ -192,6 +241,8 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
                 },
             }));
             rows.forEach(r => group.add(r));
+            // No free icon left: no more profiles.
+            addButton.sensitive = pickIcon(ui, ui.newIcon, new Set(profiles.map(x => x.icon))) !== null;
             if (editIndex !== undefined)
                 editors[editIndex]();
         };
@@ -201,19 +252,30 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         const start = async () => {
             if (kindName === 'output' && profiles.length === 0) {
                 const {devices} = await listDevices(kindName);
-                profiles = devices.map(d => ({name: d.name, icon: d.icon, sink: d.sink, port: d.port}));
+                const used = new Set();
+                for (const d of devices) {
+                    const icon = pickIcon(ui, d.icon, used);
+                    if (!icon)
+                        break;
+                    used.add(icon);
+                    profiles.push({name: d.name, icon, sink: d.sink, port: d.port});
+                }
                 if (profiles.length)
                     save();
             }
             await rebuild();
         };
 
-        group.set_header_suffix(iconButton('list-add-symbolic', `Add ${kind.noun} profile`, async () => {
+        const addButton = iconButton('list-add-symbolic', `Add ${kind.noun} profile`, async () => {
             const d = (await listDevices(kindName)).devices[0];
-            profiles.push({name: d?.name ?? 'New profile', icon: d?.icon ?? ui.newIcon, sink: d?.sink ?? '', port: d?.port ?? ''});
+            const icon = pickIcon(ui, d?.icon ?? ui.newIcon, new Set(profiles.map(x => x.icon)));
+            if (!icon)
+                return;
+            profiles.push({name: d?.name ?? 'New profile', icon, sink: d?.sink ?? '', port: d?.port ?? ''});
             save();
             rebuild(profiles.length - 1);
-        }));
+        });
+        group.set_header_suffix(addButton);
         start();
         return group;
     }
@@ -301,11 +363,8 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         });
         group.add(nameRow);
 
-        const devRow = new Adw.ComboRow({
-            title: ui.device,
-            model: Gtk.StringList.new(choices.map(c => c.label)),
-            selected,
-        });
+        const devRow = new Adw.ComboRow({title: ui.device, model: Gtk.StringList.new(choices.map(c => c.label))});
+        devRow.selected = selected;
         devRow.connect('notify::selected', () => {
             const c = choices[devRow.selected];
             if (!c)
@@ -317,19 +376,31 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         });
         group.add(devRow);
 
-        const icons = [...ui.icons];
+        // Icons another profile in the list uses aren't offered; this profile's own always is.
+        const taken = actions.iconsTaken(p);
+        const icons = ui.icons.filter(([, n]) => n === p.icon || !taken.has(n));
         if (!icons.some(([, n]) => n === p.icon))
             icons.push([p.icon, p.icon]);
-        const iconRow = new Adw.ComboRow({
-            title: 'Icon',
-            model: Gtk.StringList.new(icons.map(([l]) => l)),
-            selected: icons.findIndex(([, n]) => n === p.icon),
+        // Each choice shows its icon and name.
+        const factory = new Gtk.SignalListItemFactory();
+        factory.connect('setup', (_f, item) => {
+            const box = new Gtk.Box({spacing: 10});
+            box.append(new Gtk.Image());
+            box.append(new Gtk.Label({xalign: 0}));
+            item.child = box;
         });
-        const preview = new Gtk.Image({icon_name: p.icon});
-        iconRow.add_suffix(preview);
+        // Looked up by label, not position: the row's own display of the chosen item has no position.
+        const iconOf = new Map(icons);
+        factory.connect('bind', (_f, item) => {
+            const label = item.item.get_string();
+            item.child.get_first_child().icon_name = iconOf.get(label);
+            item.child.get_last_child().label = label;
+        });
+        const iconRow = new Adw.ComboRow({title: 'Icon', model: Gtk.StringList.new(icons.map(([l]) => l)), factory});
+        // Set after creating: given to the constructor, the selection can be reset to the first item.
+        iconRow.selected = icons.findIndex(([, n]) => n === p.icon);
         iconRow.connect('notify::selected', () => {
             p.icon = icons[iconRow.selected][1];
-            preview.icon_name = p.icon;
             rowIcon.icon_name = p.icon;
             actions.save();
         });
