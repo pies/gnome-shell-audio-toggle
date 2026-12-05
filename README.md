@@ -3,6 +3,8 @@
 A GNOME Shell extension (GNOME 50): one top-bar icon that switches the sound output to the next profile
 on each click, for example speakers ↔ headphones.
 
+![Settings: two profiles, headphones and speakers](docs/settings.png)
+
 - A profile is a name, an output device (and port, if it has several) and an icon. The icon in the top
   bar shows the profile in use.
 - A click skips profiles whose device isn't connected. The icon is faded when the output in use is in

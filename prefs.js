@@ -139,9 +139,10 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         const down = iconButton('go-down-symbolic', 'Move down', () => actions.move(1));
         up.sensitive = i > 0;
         down.sensitive = i < count - 1;
-        row.add_suffix(up);
-        row.add_suffix(down);
+        // Adw.ExpanderRow shows suffixes in reverse order of adding.
         row.add_suffix(iconButton('user-trash-symbolic', 'Remove', () => actions.remove()));
+        row.add_suffix(down);
+        row.add_suffix(up);
 
         const nameRow = new Adw.EntryRow({title: 'Name', text: p.name});
         nameRow.connect('changed', () => {
