@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 import Adw from 'gi://Adw';
+import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
 import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 import {normSink, readProfiles} from './common.js';
@@ -63,7 +65,8 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         const page = new Adw.PreferencesPage();
         const group = new Adw.PreferencesGroup({
             title: 'Profiles',
-            description: 'Left-click the top-bar icon to switch to the next connected profile. Right-click opens this window.',
+            description: 'Left-click the top-bar icon to switch to the next connected profile. Right-click opens this window. ' +
+                'Drag a profile to change the order (or Alt+Up and Alt+Down).',
         });
         window.add(page);
 
@@ -100,19 +103,26 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
             return false;
         });
 
-        const rebuild = async expandIndex => {
+        // Takes the profile at `from` out and puts it at `to`.
+        const move = async (from, to) => {
+            if (from === to || from < 0 || from >= profiles.length || to < 0 || to >= profiles.length)
+                return;
+            profiles.splice(to, 0, ...profiles.splice(from, 1));
+            save();
+            await rebuild();
+            rows[to]?.grab_focus();
+        };
+
+        const rebuild = async editIndex => {
             const {outputs, error} = await listOutputs();
             problem.label = error;
             problemGroup.visible = Boolean(error);
             rows.forEach(r => group.remove(r));
-            rows = profiles.map((p, i) => this._row(p, i, outputs, profiles.length, {
+            const editors = [];
+            rows = profiles.map((p, i) => this._row(p, i, outputs, editors, {
                 save,
                 saveSoon,
-                move: d => {
-                    [profiles[i], profiles[i + d]] = [profiles[i + d], profiles[i]];
-                    save();
-                    rebuild();
-                },
+                move,
                 remove: () => {
                     profiles.splice(i, 1);
                     save();
@@ -120,8 +130,8 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
                 },
             }));
             rows.forEach(r => group.add(r));
-            if (expandIndex !== undefined)
-                rows[expandIndex].expanded = true;
+            if (editIndex !== undefined)
+                editors[editIndex]();
         };
 
         group.set_header_suffix(iconButton('list-add-symbolic', 'Add profile', async () => {
@@ -133,24 +143,13 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         rebuild();
     }
 
-    _row(p, i, outputs, count, actions) {
-        const row = new Adw.ExpanderRow({title: p.name, use_markup: false});
-        const up = iconButton('go-up-symbolic', 'Move up', () => actions.move(-1));
-        const down = iconButton('go-down-symbolic', 'Move down', () => actions.move(1));
-        up.sensitive = i > 0;
-        down.sensitive = i < count - 1;
-        // Adw.ExpanderRow shows suffixes in reverse order of adding.
-        row.add_suffix(iconButton('user-trash-symbolic', 'Remove', () => actions.remove()));
-        row.add_suffix(down);
-        row.add_suffix(up);
-
-        const nameRow = new Adw.EntryRow({title: 'Name', text: p.name});
-        nameRow.connect('changed', () => {
-            p.name = nameRow.text;
-            row.title = p.name;
-            actions.saveSoon();
-        });
-        row.add_row(nameRow);
+    // A profile's row; its settings open in a dialog (the pencil button, or a click on the row).
+    _row(p, i, outputs, editors, actions) {
+        const row = new Adw.ActionRow({title: p.name, use_markup: false, activatable: true});
+        // Prefixes show in reverse order of adding: the drag handle first, then the profile's icon.
+        const rowIcon = new Gtk.Image({icon_name: p.icon});
+        row.add_prefix(rowIcon);
+        row.add_prefix(new Gtk.Image({icon_name: 'list-drag-handle-symbolic', css_classes: ['dim-label']}));
 
         // Output: connected devices, plus this profile's own if it is not connected.
         const choices = [...outputs];
@@ -161,20 +160,83 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
             choices.push({sink: p.sink, port: p.port, label: `${p.sink}${p.port ? ` (${p.port})` : ''} — not connected`});
             sel = choices.length - 1;
         }
+        row.subtitle = choices[sel]?.label ?? '';
+
+        const edit = () => this._edit(row, rowIcon, p, choices, Math.max(sel, 0), actions);
+        editors.push(edit);
+        row.connect('activated', edit);
+        row.add_suffix(iconButton('document-edit-symbolic', 'Edit', edit));
+        row.add_suffix(iconButton('user-trash-symbolic', 'Remove', () => actions.remove()));
+
+        // Drag a row onto another to put it there. The dragged value is the row's index.
+        const drag = new Gtk.DragSource({actions: Gdk.DragAction.MOVE});
+        let hotX = 0, hotY = 0;
+        drag.connect('prepare', (_s, x, y) => {
+            [hotX, hotY] = [x, y];
+            return Gdk.ContentProvider.new_for_value(String(i));
+        });
+        drag.connect('drag-begin', (_s, d) => {
+            // What follows the pointer: a plain copy of the row's header.
+            const list = new Gtk.ListBox({css_classes: ['boxed-list']});
+            list.set_size_request(row.get_width(), -1);
+            const copy = new Adw.ActionRow({title: row.title, subtitle: row.subtitle, use_markup: false});
+            copy.add_prefix(new Gtk.Image({icon_name: 'list-drag-handle-symbolic'}));
+            list.append(copy);
+            Gtk.DragIcon.get_for_drag(d).child = list;
+            d.set_hotspot(hotX, hotY);
+        });
+        row.add_controller(drag);
+        const drop = new Gtk.DropTarget({actions: Gdk.DragAction.MOVE});
+        drop.set_gtypes([GObject.TYPE_STRING]);
+        drop.connect('drop', (_t, value) => {
+            actions.move(Number(value), i);
+            return true;
+        });
+        row.add_controller(drop);
+
+        // The same from the keyboard: Alt+Up and Alt+Down on a focused row.
+        const keys = new Gtk.ShortcutController();
+        for (const [trigger, to] of [['<Alt>Up', i - 1], ['<Alt>Down', i + 1]]) {
+            keys.add_shortcut(new Gtk.Shortcut({
+                trigger: Gtk.ShortcutTrigger.parse_string(trigger),
+                action: Gtk.CallbackAction.new(() => {
+                    actions.move(i, to);
+                    return true;
+                }),
+            }));
+        }
+        row.add_controller(keys);
+
+        return row;
+    }
+
+    // The dialog with a profile's name, output and icon. Changes show in its row and are saved at once.
+    _edit(row, rowIcon, p, choices, selected, actions) {
+        const group = new Adw.PreferencesGroup();
+
+        const nameRow = new Adw.EntryRow({title: 'Name', text: p.name});
+        nameRow.connect('changed', () => {
+            p.name = nameRow.text;
+            row.title = p.name;
+            actions.saveSoon();
+        });
+        group.add(nameRow);
+
         const devRow = new Adw.ComboRow({
             title: 'Output',
             model: Gtk.StringList.new(choices.map(c => c.label)),
-            selected: Math.max(sel, 0),
+            selected,
         });
-        row.subtitle = choices[sel]?.label ?? '';
         devRow.connect('notify::selected', () => {
             const c = choices[devRow.selected];
+            if (!c)
+                return;
             p.sink = c.sink;
             p.port = c.port;
             row.subtitle = c.label;
             actions.save();
         });
-        row.add_row(devRow);
+        group.add(devRow);
 
         const icons = [...ICONS];
         if (!icons.some(([, n]) => n === p.icon))
@@ -189,9 +251,18 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         iconRow.connect('notify::selected', () => {
             p.icon = icons[iconRow.selected][1];
             preview.icon_name = p.icon;
+            rowIcon.icon_name = p.icon;
             actions.save();
         });
-        row.add_row(iconRow);
-        return row;
+        group.add(iconRow);
+
+        const page = new Adw.PreferencesPage();
+        page.add(group);
+        const view = new Adw.ToolbarView({content: page});
+        view.add_top_bar(new Adw.HeaderBar());
+        const dialog = new Adw.Dialog({title: 'Edit profile', child: view, content_width: 480});
+        // A name still being typed is saved when the dialog closes.
+        dialog.connect('closed', () => actions.save());
+        dialog.present(row.get_root());
     }
 }

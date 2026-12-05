@@ -9,7 +9,7 @@ on each click, for example speakers ↔ headphones.
   bar shows the profile in use.
 - A click skips profiles whose device isn't connected. The icon is faded when the output in use is in
   none of the profiles.
-- Right-click opens the settings, where you add, change and order profiles. With no profiles yet, a click
+- Right-click opens the settings, where you add and edit profiles, and drag them into order. With no profiles yet, a click
   opens them too.
 
 ## Install
