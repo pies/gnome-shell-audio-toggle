@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // PipeWire sometimes adds numeric suffixes to sink names (".2", ".4"), so
 // names are compared without them.
 export function normSink(name) {

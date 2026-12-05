@@ -1,4 +1,6 @@
+// SPDX-License-Identifier: MIT
 import Adw from 'gi://Adw';
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
@@ -14,12 +16,21 @@ const ICONS = [
     ['Display', 'video-display-symbolic'],
 ];
 
-// Connected outputs from PipeWire: one entry per port when a sink has several.
-function listOutputs() {
+Gio._promisify(Gio.Subprocess.prototype, 'communicate_utf8_async');
+
+const NAME_SAVE_DELAY_MS = 500;
+
+// Connected outputs from PipeWire (through pactl): one entry per port when a sink has several.
+// Returns {outputs, error}.
+async function listOutputs() {
     try {
-        const [, out] = GLib.spawn_command_line_sync('pactl -f json list sinks');
+        const proc = Gio.Subprocess.new(['pactl', '-f', 'json', 'list', 'sinks'],
+            Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE);
+        const [out, err] = await proc.communicate_utf8_async(null, null);
+        if (!proc.get_successful())
+            throw new Error(err.trim() || `pactl exited with ${proc.get_exit_status()}`);
         const outputs = [];
-        for (const s of JSON.parse(new TextDecoder().decode(out))) {
+        for (const s of JSON.parse(out)) {
             const ports = s.ports ?? [];
             if (ports.length <= 1) {
                 outputs.push({sink: s.name, port: '', label: s.description});
@@ -28,10 +39,13 @@ function listOutputs() {
             for (const p of ports)
                 outputs.push({sink: s.name, port: p.name, label: `${s.description} — ${p.description}`});
         }
-        return outputs;
+        return {outputs, error: ''};
     } catch (e) {
         logError(e, 'Audio Toggle: pactl');
-        return [];
+        const missing = e.matches?.(GLib.SpawnError, GLib.SpawnError.NOENT);
+        return {outputs: [], error: missing
+            ? 'pactl is not installed, so the outputs cannot be listed. Install it (pipewire-pulse, pulseaudio-utils or libpulse) and open this window again.'
+            : `Cannot list the outputs: ${e.message}`};
     }
 }
 
@@ -51,19 +65,49 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
             title: 'Profiles',
             description: 'Left-click the top-bar icon to switch to the next connected profile. Right-click opens this window.',
         });
-        page.add(group);
         window.add(page);
+
+        // Shown above the profiles when the outputs can't be listed.
+        const problemGroup = new Adw.PreferencesGroup({visible: false});
+        const problem = new Gtk.Label({wrap: true, xalign: 0, css_classes: ['error']});
+        problemGroup.add(problem);
+        page.add(problemGroup);
+        page.add(group);
 
         let profiles = readProfiles(settings);
         let rows = [];
-        const save = () => settings.set_value('profiles',
-            new GLib.Variant('a(ssss)', profiles.map(p => [p.name, p.icon, p.sink, p.port])));
+        let nameTimer = 0;
+        const save = () => {
+            if (nameTimer)
+                GLib.source_remove(nameTimer);
+            nameTimer = 0;
+            settings.set_value('profiles',
+                new GLib.Variant('a(ssss)', profiles.map(p => [p.name, p.icon, p.sink, p.port])));
+        };
+        // Typing a name saves once the typing stops, not on every key.
+        const saveSoon = () => {
+            if (nameTimer)
+                GLib.source_remove(nameTimer);
+            nameTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, NAME_SAVE_DELAY_MS, () => {
+                nameTimer = 0;
+                save();
+                return GLib.SOURCE_REMOVE;
+            });
+        };
+        window.connect('close-request', () => {
+            if (nameTimer)
+                save();
+            return false;
+        });
 
-        const rebuild = expandIndex => {
+        const rebuild = async expandIndex => {
+            const {outputs, error} = await listOutputs();
+            problem.label = error;
+            problemGroup.visible = Boolean(error);
             rows.forEach(r => group.remove(r));
-            const outputs = listOutputs();
             rows = profiles.map((p, i) => this._row(p, i, outputs, profiles.length, {
                 save,
+                saveSoon,
                 move: d => {
                     [profiles[i], profiles[i + d]] = [profiles[i + d], profiles[i]];
                     save();
@@ -80,8 +124,8 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
                 rows[expandIndex].expanded = true;
         };
 
-        group.set_header_suffix(iconButton('list-add-symbolic', 'Add profile', () => {
-            const o = listOutputs()[0];
+        group.set_header_suffix(iconButton('list-add-symbolic', 'Add profile', async () => {
+            const o = (await listOutputs()).outputs[0];
             profiles.push({name: 'New profile', icon: 'speaker-box-symbolic', sink: o?.sink ?? '', port: o?.port ?? ''});
             save();
             rebuild(profiles.length - 1);
@@ -103,7 +147,7 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         nameRow.connect('changed', () => {
             p.name = nameRow.text;
             row.title = p.name;
-            actions.save();
+            actions.saveSoon();
         });
         row.add_row(nameRow);
 

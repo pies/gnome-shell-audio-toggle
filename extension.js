@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // One top-bar icon. Left click: switch the default output to the next
 // profile whose device is connected. Right click: open the settings.
 // PipeWire moves playing streams that follow the default to the new output.
@@ -14,6 +15,11 @@ export default class AudioToggle extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._mixer = Volume.getMixerControl();
+        // Icons shipped in icons/, looked up once: they win over the theme's.
+        this._ownIcons = new Set();
+        const dir = Gio.File.new_for_path(`${this.path}/icons`);
+        for (const info of dir.enumerate_children('standard::name', Gio.FileQueryInfoFlags.NONE, null))
+            this._ownIcons.add(info.get_name().replace(/\.svg$/, ''));
         this._button = new PanelMenu.Button(0.5, 'Audio Toggle', true);
         this._icon = new St.Icon({style_class: 'system-status-icon'});
         this._button.add_child(this._icon);
@@ -22,6 +28,13 @@ export default class AudioToggle extends Extension {
                 this.openPreferences();
             else
                 this._next();
+            return Clutter.EVENT_STOP;
+        });
+        this._button.connect('key-press-event', (_a, event) => {
+            const key = event.get_key_symbol();
+            if (key !== Clutter.KEY_Return && key !== Clutter.KEY_KP_Enter && key !== Clutter.KEY_space)
+                return Clutter.EVENT_PROPAGATE;
+            this._next();
             return Clutter.EVENT_STOP;
         });
         this._button.connect('touch-event', (_a, event) => {
@@ -49,6 +62,7 @@ export default class AudioToggle extends Extension {
         this._button.destroy();
         this._button = null;
         this._icon = null;
+        this._ownIcons = null;
     }
 
     _sinkFor(profile) {
@@ -93,10 +107,14 @@ export default class AudioToggle extends Extension {
     _update() {
         const profiles = readProfiles(this._settings);
         const p = profiles[this._currentIndex(profiles)];
-        // Icons shipped in icons/ win over the theme's.
         const name = p?.icon || 'audio-card-symbolic';
-        const file = Gio.File.new_for_path(`${this.path}/icons/${name}.svg`);
-        this._icon.gicon = file.query_exists(null) ? new Gio.FileIcon({file}) : new Gio.ThemedIcon({name});
-        this._button.accessible_name = p?.name ?? 'Audio Toggle';
+        this._icon.gicon = this._ownIcons.has(name)
+            ? new Gio.FileIcon({file: Gio.File.new_for_path(`${this.path}/icons/${name}.svg`)})
+            : new Gio.ThemedIcon({name});
+        // Profiles set up, but the output in use is in none of them: a faded icon.
+        const unknown = !p && profiles.length > 0;
+        this._icon.opacity = unknown ? 128 : 255;
+        this._button.accessible_name = p?.name ??
+            (unknown ? 'Audio Toggle: the output in use is in no profile' : 'Audio Toggle: no profiles yet');
     }
 }
