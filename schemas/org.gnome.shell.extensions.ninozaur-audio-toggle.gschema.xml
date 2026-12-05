@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ninozaur-audio-toggle" path="/org/gnome/shell/extensions/ninozaur-audio-toggle/">
+    <key name="profiles" type="a(ssss)">
+      <default>[]</default>
+      <summary>Output profiles</summary>
+      <description>Each profile: name, icon name, PipeWire sink name, port name (empty: keep the current port). A click switches to the next connected profile.</description>
+    </key>
+  </schema>
+</schemalist>

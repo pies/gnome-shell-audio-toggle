@@ -1,0 +1,25 @@
+# Audio Toggle for GNOME Shell
+
+A GNOME Shell extension (GNOME 50): one top-bar icon that switches the sound output to the next profile
+on each click, for example speakers ↔ headphones.
+
+- A profile is a name, an output device (and port, if it has several) and an icon. The icon in the top
+  bar shows the profile in use.
+- A click skips profiles whose device isn't connected.
+- Right-click opens the settings, where you add, change and order profiles. With no profiles yet, a click
+  opens them too.
+
+## Install
+
+```sh
+git clone https://github.com/pies/gnome-shell-audio-toggle
+cd gnome-shell-audio-toggle
+glib-compile-schemas schemas
+ln -s "$PWD" ~/.local/share/gnome-shell/extensions/audio-toggle@ninozaur.com
+```
+
+Log out and back in, then: `gnome-extensions enable audio-toggle@ninozaur.com`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
