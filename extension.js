@@ -9,7 +9,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
-import {_, KINDS, normSink, readProfiles} from './common.js';
+import {KINDS, normSink, readProfiles} from './common.js';
+import {_, useLanguage} from './i18n.js';
 
 // How the mixer lists, reports and sets the default device of each kind.
 const MIXER = {
@@ -167,8 +168,11 @@ export default class AudioToggle extends Extension {
         this.settings.connectObject(
             `changed::${KINDS.output.key}`, update,
             `changed::${KINDS.input.key}`, update,
+            'changed::language', () => this._useLanguage(),
             this);
         update();
+        if (this.settings.get_string('language'))
+            this._useLanguage();
     }
 
     disable() {
@@ -183,6 +187,12 @@ export default class AudioToggle extends Extension {
         this.mixer = null;
         this.settings = null;
         this._ownIcons = null;
+    }
+
+    // A language chosen in the settings: the texts change once its translations load.
+    async _useLanguage() {
+        await useLanguage(this.path, this.settings.get_string('language'));
+        this._toggles?.forEach(t => t.update());
     }
 
     icon(name) {

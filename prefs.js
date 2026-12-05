@@ -6,10 +6,8 @@ import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
-import {_, KINDS, normSink, readProfiles} from './common.js';
-
-// Marks text for translation where it is defined; _() translates it where it is shown.
-const N_ = s => s;
+import {KINDS, normSink, readProfiles} from './common.js';
+import {_, N_, LANGUAGES, useLanguage} from './i18n.js';
 
 // What the settings window shows for each kind: the list's title and text, the device word, the
 // pactl list, the icons to choose from and a new profile's icon.
@@ -170,23 +168,55 @@ function iconButton(icon, tooltip, onClick) {
 
 export default class AudioTogglePrefs extends ExtensionPreferences {
     fillPreferencesWindow(window) {
-        Gtk.IconTheme.get_for_display(window.get_display()).add_search_path(`${this.path}/icons`);
-        const settings = this.getSettings();
         const page = new Adw.PreferencesPage();
         window.add(page);
+        this._fillPage(window, page).catch(logError);
+    }
+
+    // The page's groups, in the language from the settings. A language change builds them again.
+    async _fillPage(window, page, oldGroups = []) {
+        const settings = this.getSettings();
+        await useLanguage(this.path, settings.get_string('language'));
+        // The old groups go only now, so the page isn't empty while the language loads.
+        oldGroups.forEach(g => page.remove(g));
+        const groups = [];
+        const addGroup = group => {
+            groups.push(group);
+            page.add(group);
+        };
+        Gtk.IconTheme.get_for_display(window.get_display()).add_search_path(`${this.path}/icons`);
 
         // Shown above the profiles when the devices can't be listed.
         const problemGroup = new Adw.PreferencesGroup({visible: false});
         const problem = new Gtk.Label({wrap: true, xalign: 0, css_classes: ['error']});
         problemGroup.add(problem);
-        page.add(problemGroup);
+        addGroup(problemGroup);
         const showProblem = error => {
             problem.label = error;
             problemGroup.visible = Boolean(error);
         };
 
         for (const kindName of ['output', 'input'])
-            page.add(this._profileGroup(settings, kindName, window, showProblem));
+            addGroup(this._profileGroup(settings, kindName, window, showProblem));
+
+        // The language: the desktop's, or one of the translations. A change builds this page again in it.
+        const language = new Adw.PreferencesGroup();
+        const codes = ['', ...LANGUAGES.map(([code]) => code)];
+        const languageRow = new Adw.ComboRow({
+            title: _('Language'),
+            model: Gtk.StringList.new([_('System default'), ...LANGUAGES.map(([, name]) => name)]),
+        });
+        languageRow.selected = Math.max(0, codes.indexOf(settings.get_string('language')));
+        languageRow.connect('notify::selected', () => {
+            settings.set_string('language', codes[languageRow.selected]);
+            GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+                // All of it drawn again after: a partial redraw can leave traces of the longer old texts.
+                this._fillPage(window, page, groups).then(() => window.queue_draw()).catch(logError);
+                return GLib.SOURCE_REMOVE;
+            });
+        });
+        language.add(languageRow);
+        addGroup(language);
     }
 
     // The list of one kind's profiles: add, edit, remove, and drag into order.
@@ -389,22 +419,34 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         const icons = ui.icons.filter(([, n]) => n === p.icon || !taken.has(n)).map(([l, n]) => [_(l), n]);
         if (!icons.some(([, n]) => n === p.icon))
             icons.push([p.icon, p.icon]);
-        // Each choice shows its icon and name.
-        const factory = new Gtk.SignalListItemFactory();
-        factory.connect('setup', (_f, item) => {
-            const box = new Gtk.Box({spacing: 10});
-            box.append(new Gtk.Image());
-            box.append(new Gtk.Label({xalign: 0}));
-            item.child = box;
-        });
-        // Looked up by label, not position: the row's own display of the chosen item has no position.
+        // Each choice shows its icon and name. Looked up by label, not position: the row's own display of
+        // the chosen item has no position.
         const iconOf = new Map(icons);
-        factory.connect('bind', (_f, item) => {
-            const label = item.item.get_string();
-            item.child.get_first_child().icon_name = iconOf.get(label);
-            item.child.get_last_child().label = label;
+        const iconFactory = widthChars => {
+            const factory = new Gtk.SignalListItemFactory();
+            factory.connect('setup', (_f, item) => {
+                const box = new Gtk.Box({spacing: 10});
+                box.append(new Gtk.Image());
+                box.append(new Gtk.Label({xalign: 0, width_chars: widthChars}));
+                item.child = box;
+            });
+            factory.connect('bind', (_f, item) => {
+                const label = item.item.get_string();
+                item.child.get_first_child().icon_name = iconOf.get(label);
+                item.child.get_last_child().label = label;
+            });
+            return factory;
+        };
+        // The open list is as wide as its longest name: it only measures the items in view, so it could
+        // otherwise cut off longer ones further down.
+        // Chinese and Japanese characters count double: they are about twice as wide.
+        const longest = Math.max(...icons.map(([l]) => [...l].reduce((n, c) => n + (c.codePointAt(0) >= 0x2E80 ? 2 : 1), 0)));
+        const iconRow = new Adw.ComboRow({
+            title: _('Icon'),
+            model: Gtk.StringList.new(icons.map(([l]) => l)),
+            factory: iconFactory(-1),
+            list_factory: iconFactory(longest + 2),
         });
-        const iconRow = new Adw.ComboRow({title: _('Icon'), model: Gtk.StringList.new(icons.map(([l]) => l)), factory});
         // Set after creating: given to the constructor, the selection can be reset to the first item.
         iconRow.selected = icons.findIndex(([, n]) => n === p.icon);
         iconRow.connect('notify::selected', () => {

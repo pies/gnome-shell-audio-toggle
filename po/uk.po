@@ -157,6 +157,12 @@ msgstr "pactl не встановлено, тому не вдається пок
 msgid "Cannot list the devices: %s"
 msgstr "Не вдається показати пристрої: %s"
 
+msgid "Language"
+msgstr "Мова"
+
+msgid "System default"
+msgstr "Як у системі"
+
 msgid "New profile"
 msgstr "Новий профіль"
 

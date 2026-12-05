@@ -17,7 +17,7 @@ microphone.
   and speakers (1–5) for several of the same kind.
 - Outputs and inputs have separate profiles. The input icon shows only once there is an input profile,
   always to the right of the output icon.
-- In English, Polish, Ukrainian, German, French, Spanish, Brazilian Portuguese, Italian, Simplified Chinese and Japanese, following the desktop's language.
+- In English, Polish, Ukrainian, German, French, Spanish, Brazilian Portuguese, Italian, Simplified Chinese and Japanese, following the desktop's language, or the one chosen in the settings.
 - Right-click opens the settings, where you add and edit profiles, and drag them into order. With no
   output profiles yet, a click opens them too.
 

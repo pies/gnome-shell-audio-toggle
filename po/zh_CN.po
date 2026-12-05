@@ -157,6 +157,12 @@ msgstr "未安装 pactl，因此无法列出设备。请安装它（pipewire-pul
 msgid "Cannot list the devices: %s"
 msgstr "无法列出设备：%s"
 
+msgid "Language"
+msgstr "语言"
+
+msgid "System default"
+msgstr "系统默认"
+
 msgid "New profile"
 msgstr "新配置"
 

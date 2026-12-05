@@ -157,6 +157,12 @@ msgstr "pactl ist nicht installiert, daher können die Geräte nicht aufgelistet
 msgid "Cannot list the devices: %s"
 msgstr "Geräte können nicht aufgelistet werden: %s"
 
+msgid "Language"
+msgstr "Sprache"
+
+msgid "System default"
+msgstr "Systemstandard"
+
 msgid "New profile"
 msgstr "Neues Profil"
 

@@ -1,8 +1,5 @@
 // SPDX-License-Identifier: MIT
-import Gettext from 'gettext';
-
-// Translations (po/), for every file. GNOME Shell binds the domain from metadata.json.
-export const {gettext: _} = Gettext.domain('ninozaur-audio-toggle');
+export {_} from './i18n.js';
 
 // The two kinds of profiles. `key` is the settings key; a profile's `sink` field holds a
 // PipeWire sink name for outputs and a source name for inputs.

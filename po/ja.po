@@ -157,6 +157,12 @@ msgstr "pactl がインストールされていないため、デバイスを一
 msgid "Cannot list the devices: %s"
 msgstr "デバイスを一覧表示できません: %s"
 
+msgid "Language"
+msgstr "言語"
+
+msgid "System default"
+msgstr "システムの既定"
+
 msgid "New profile"
 msgstr "新しいプロファイル"
 

@@ -157,6 +157,12 @@ msgstr "Brak programu pactl, więc nie można wyświetlić urządzeń. Zainstalu
 msgid "Cannot list the devices: %s"
 msgstr "Nie można wyświetlić urządzeń: %s"
 
+msgid "Language"
+msgstr "Język"
+
+msgid "System default"
+msgstr "Jak w systemie"
+
 msgid "New profile"
 msgstr "Nowy profil"
 
