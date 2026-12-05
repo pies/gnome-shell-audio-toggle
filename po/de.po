@@ -1,0 +1,176 @@
+# German translation of Clever Audio Toggle.
+# SPDX-License-Identifier: MIT
+msgid ""
+msgstr ""
+"Project-Id-Version: Clever Audio Toggle\n"
+"Report-Msgid-Bugs-To: https://ninozaur.com\n"
+"PO-Revision-Date: 2026-12-05 00:00+0100\n"
+"Last-Translator: Ninozaur <https://ninozaur.com>\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Clever Audio Toggle"
+msgstr "Clever Audio Toggle"
+
+msgid "Clever Audio Toggle: no output profiles yet"
+msgstr "Clever Audio Toggle: noch keine Ausgabeprofile"
+
+msgid "Clever Audio Toggle: the output in use is in no profile"
+msgstr "Clever Audio Toggle: die aktuelle Ausgabe ist in keinem Profil"
+
+msgid "None of the output profiles’ devices is connected"
+msgstr "Keines der Geräte aus den Ausgabeprofilen ist angeschlossen"
+
+msgid "Clever Audio Toggle (input)"
+msgstr "Clever Audio Toggle (Eingabe)"
+
+msgid "Clever Audio Toggle: no input profiles yet"
+msgstr "Clever Audio Toggle: noch keine Eingabeprofile"
+
+msgid "Clever Audio Toggle: the input in use is in no profile"
+msgstr "Clever Audio Toggle: die aktuelle Eingabe ist in keinem Profil"
+
+msgid "None of the input profiles’ devices is connected"
+msgstr "Keines der Geräte aus den Eingabeprofilen ist angeschlossen"
+
+msgid "Outputs"
+msgstr "Ausgaben"
+
+msgid "Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
+msgstr "Ein Linksklick auf das Symbol in der oberen Leiste wechselt zur nächsten angeschlossenen Ausgabe. Ein Rechtsklick öffnet dieses Fenster. Ziehen Sie ein Profil, um die Reihenfolge zu ändern (oder Alt+↑ und Alt+↓)."
+
+msgid "Add output profile"
+msgstr "Ausgabeprofil hinzufügen"
+
+msgid "Edit output profile"
+msgstr "Ausgabeprofil bearbeiten"
+
+msgid "Output"
+msgstr "Ausgabe"
+
+msgid "Headphones"
+msgstr "Kopfhörer"
+
+msgid "Headset"
+msgstr "Headset"
+
+msgid "Earbuds"
+msgstr "Ohrhörer"
+
+msgid "Speaker box"
+msgstr "Lautsprecher"
+
+msgid "Speaker pair"
+msgstr "Lautsprecherpaar"
+
+msgid "Tower speaker"
+msgstr "Standlautsprecher"
+
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+msgid "Smart speaker"
+msgstr "Smarter Lautsprecher"
+
+msgid "Soundbar"
+msgstr "Soundbar"
+
+msgid "Laptop"
+msgstr "Laptop"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Sound card"
+msgstr "Soundkarte"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Headphones 1"
+msgstr "Kopfhörer 1"
+
+msgid "Headphones 2"
+msgstr "Kopfhörer 2"
+
+msgid "Headphones 3"
+msgstr "Kopfhörer 3"
+
+msgid "Headphones 4"
+msgstr "Kopfhörer 4"
+
+msgid "Headphones 5"
+msgstr "Kopfhörer 5"
+
+msgid "Speaker box 1"
+msgstr "Lautsprecher 1"
+
+msgid "Speaker box 2"
+msgstr "Lautsprecher 2"
+
+msgid "Speaker box 3"
+msgstr "Lautsprecher 3"
+
+msgid "Speaker box 4"
+msgstr "Lautsprecher 4"
+
+msgid "Speaker box 5"
+msgstr "Lautsprecher 5"
+
+msgid "Inputs"
+msgstr "Eingaben"
+
+msgid "With at least one input profile, a second top-bar icon switches between them the same way."
+msgstr "Mit mindestens einem Eingabeprofil wechselt ein zweites Symbol in der oberen Leiste auf dieselbe Weise zwischen ihnen."
+
+msgid "Add input profile"
+msgstr "Eingabeprofil hinzufügen"
+
+msgid "Edit input profile"
+msgstr "Eingabeprofil bearbeiten"
+
+msgid "Input"
+msgstr "Eingabe"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Studio microphone"
+msgstr "Studiomikrofon"
+
+msgid "Microphone on an arm"
+msgstr "Mikrofon am Schwenkarm"
+
+msgid "Stage microphone"
+msgstr "Bühnenmikrofon"
+
+msgid "Webcam"
+msgstr "Webcam"
+
+msgid "pactl is not installed, so the devices cannot be listed. Install it (pipewire-pulse, pulseaudio-utils or libpulse) and open this window again."
+msgstr "pactl ist nicht installiert, daher können die Geräte nicht aufgelistet werden. Installieren Sie es (pipewire-pulse, pulseaudio-utils oder libpulse) und öffnen Sie dieses Fenster erneut."
+
+msgid "Cannot list the devices: %s"
+msgstr "Geräte können nicht aufgelistet werden: %s"
+
+msgid "New profile"
+msgstr "Neues Profil"
+
+msgid "%s — not connected"
+msgstr "%s – nicht angeschlossen"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Icon"
+msgstr "Symbol"

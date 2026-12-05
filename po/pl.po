@@ -1,0 +1,176 @@
+# Polish translation of Clever Audio Toggle.
+# SPDX-License-Identifier: MIT
+msgid ""
+msgstr ""
+"Project-Id-Version: Clever Audio Toggle\n"
+"Report-Msgid-Bugs-To: https://ninozaur.com\n"
+"PO-Revision-Date: 2026-12-05 00:00+0100\n"
+"Last-Translator: Ninozaur <https://ninozaur.com>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Clever Audio Toggle"
+msgstr "Clever Audio Toggle"
+
+msgid "Clever Audio Toggle: no output profiles yet"
+msgstr "Clever Audio Toggle: nie ma jeszcze profili wyjść"
+
+msgid "Clever Audio Toggle: the output in use is in no profile"
+msgstr "Clever Audio Toggle: używanego wyjścia nie ma w żadnym profilu"
+
+msgid "None of the output profiles’ devices is connected"
+msgstr "Żadne urządzenie z profili wyjść nie jest podłączone"
+
+msgid "Clever Audio Toggle (input)"
+msgstr "Clever Audio Toggle (wejście)"
+
+msgid "Clever Audio Toggle: no input profiles yet"
+msgstr "Clever Audio Toggle: nie ma jeszcze profili wejść"
+
+msgid "Clever Audio Toggle: the input in use is in no profile"
+msgstr "Clever Audio Toggle: używanego wejścia nie ma w żadnym profilu"
+
+msgid "None of the input profiles’ devices is connected"
+msgstr "Żadne urządzenie z profili wejść nie jest podłączone"
+
+msgid "Outputs"
+msgstr "Wyjścia"
+
+msgid "Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
+msgstr "Kliknij ikonę na górnym pasku lewym przyciskiem, aby przełączyć na następne podłączone wyjście. Prawy przycisk otwiera to okno. Przeciągnij profil, aby zmienić kolejność (albo Alt+↑ i Alt+↓)."
+
+msgid "Add output profile"
+msgstr "Dodaj profil wyjścia"
+
+msgid "Edit output profile"
+msgstr "Edytuj profil wyjścia"
+
+msgid "Output"
+msgstr "Wyjście"
+
+msgid "Headphones"
+msgstr "Słuchawki"
+
+msgid "Headset"
+msgstr "Zestaw słuchawkowy"
+
+msgid "Earbuds"
+msgstr "Słuchawki douszne"
+
+msgid "Speaker box"
+msgstr "Głośnik"
+
+msgid "Speaker pair"
+msgstr "Para głośników"
+
+msgid "Tower speaker"
+msgstr "Kolumna głośnikowa"
+
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+msgid "Smart speaker"
+msgstr "Inteligentny głośnik"
+
+msgid "Soundbar"
+msgstr "Soundbar"
+
+msgid "Laptop"
+msgstr "Laptop"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Sound card"
+msgstr "Karta dźwiękowa"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Headphones 1"
+msgstr "Słuchawki 1"
+
+msgid "Headphones 2"
+msgstr "Słuchawki 2"
+
+msgid "Headphones 3"
+msgstr "Słuchawki 3"
+
+msgid "Headphones 4"
+msgstr "Słuchawki 4"
+
+msgid "Headphones 5"
+msgstr "Słuchawki 5"
+
+msgid "Speaker box 1"
+msgstr "Głośnik 1"
+
+msgid "Speaker box 2"
+msgstr "Głośnik 2"
+
+msgid "Speaker box 3"
+msgstr "Głośnik 3"
+
+msgid "Speaker box 4"
+msgstr "Głośnik 4"
+
+msgid "Speaker box 5"
+msgstr "Głośnik 5"
+
+msgid "Inputs"
+msgstr "Wejścia"
+
+msgid "With at least one input profile, a second top-bar icon switches between them the same way."
+msgstr "Gdy jest co najmniej jeden profil wejścia, druga ikona na górnym pasku przełącza między nimi w ten sam sposób."
+
+msgid "Add input profile"
+msgstr "Dodaj profil wejścia"
+
+msgid "Edit input profile"
+msgstr "Edytuj profil wejścia"
+
+msgid "Input"
+msgstr "Wejście"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Studio microphone"
+msgstr "Mikrofon studyjny"
+
+msgid "Microphone on an arm"
+msgstr "Mikrofon na ramieniu"
+
+msgid "Stage microphone"
+msgstr "Mikrofon sceniczny"
+
+msgid "Webcam"
+msgstr "Kamera internetowa"
+
+msgid "pactl is not installed, so the devices cannot be listed. Install it (pipewire-pulse, pulseaudio-utils or libpulse) and open this window again."
+msgstr "Brak programu pactl, więc nie można wyświetlić urządzeń. Zainstaluj go (pipewire-pulse, pulseaudio-utils lub libpulse) i otwórz to okno ponownie."
+
+msgid "Cannot list the devices: %s"
+msgstr "Nie można wyświetlić urządzeń: %s"
+
+msgid "New profile"
+msgstr "Nowy profil"
+
+msgid "%s — not connected"
+msgstr "%s — niepodłączone"
+
+msgid "Edit"
+msgstr "Edytuj"
+
+msgid "Remove"
+msgstr "Usuń"
+
+msgid "Name"
+msgstr "Nazwa"
+
+msgid "Icon"
+msgstr "Ikona"

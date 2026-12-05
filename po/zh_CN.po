@@ -1,0 +1,176 @@
+# Chinese (Simplified) translation of Clever Audio Toggle.
+# SPDX-License-Identifier: MIT
+msgid ""
+msgstr ""
+"Project-Id-Version: Clever Audio Toggle\n"
+"Report-Msgid-Bugs-To: https://ninozaur.com\n"
+"PO-Revision-Date: 2026-12-05 00:00+0100\n"
+"Last-Translator: Ninozaur <https://ninozaur.com>\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Clever Audio Toggle"
+msgstr "Clever Audio Toggle"
+
+msgid "Clever Audio Toggle: no output profiles yet"
+msgstr "Clever Audio Toggle：还没有输出配置"
+
+msgid "Clever Audio Toggle: the output in use is in no profile"
+msgstr "Clever Audio Toggle：当前输出不在任何配置中"
+
+msgid "None of the output profiles’ devices is connected"
+msgstr "输出配置中的设备均未连接"
+
+msgid "Clever Audio Toggle (input)"
+msgstr "Clever Audio Toggle（输入）"
+
+msgid "Clever Audio Toggle: no input profiles yet"
+msgstr "Clever Audio Toggle：还没有输入配置"
+
+msgid "Clever Audio Toggle: the input in use is in no profile"
+msgstr "Clever Audio Toggle：当前输入不在任何配置中"
+
+msgid "None of the input profiles’ devices is connected"
+msgstr "输入配置中的设备均未连接"
+
+msgid "Outputs"
+msgstr "输出"
+
+msgid "Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
+msgstr "左键点击顶栏图标可切换到下一个已连接的输出。右键点击会打开此窗口。拖动配置可更改顺序（或按 Alt+↑ 和 Alt+↓）。"
+
+msgid "Add output profile"
+msgstr "添加输出配置"
+
+msgid "Edit output profile"
+msgstr "编辑输出配置"
+
+msgid "Output"
+msgstr "输出设备"
+
+msgid "Headphones"
+msgstr "耳机"
+
+msgid "Headset"
+msgstr "头戴式耳麦"
+
+msgid "Earbuds"
+msgstr "入耳式耳机"
+
+msgid "Speaker box"
+msgstr "音箱"
+
+msgid "Speaker pair"
+msgstr "一对音箱"
+
+msgid "Tower speaker"
+msgstr "落地音箱"
+
+msgid "Subwoofer"
+msgstr "低音炮"
+
+msgid "Smart speaker"
+msgstr "智能音箱"
+
+msgid "Soundbar"
+msgstr "条形音箱"
+
+msgid "Laptop"
+msgstr "笔记本电脑"
+
+msgid "Phone"
+msgstr "手机"
+
+msgid "Sound card"
+msgstr "声卡"
+
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+msgid "Headphones 1"
+msgstr "耳机 1"
+
+msgid "Headphones 2"
+msgstr "耳机 2"
+
+msgid "Headphones 3"
+msgstr "耳机 3"
+
+msgid "Headphones 4"
+msgstr "耳机 4"
+
+msgid "Headphones 5"
+msgstr "耳机 5"
+
+msgid "Speaker box 1"
+msgstr "音箱 1"
+
+msgid "Speaker box 2"
+msgstr "音箱 2"
+
+msgid "Speaker box 3"
+msgstr "音箱 3"
+
+msgid "Speaker box 4"
+msgstr "音箱 4"
+
+msgid "Speaker box 5"
+msgstr "音箱 5"
+
+msgid "Inputs"
+msgstr "输入"
+
+msgid "With at least one input profile, a second top-bar icon switches between them the same way."
+msgstr "有至少一个输入配置时，顶栏中的第二个图标会以同样的方式在它们之间切换。"
+
+msgid "Add input profile"
+msgstr "添加输入配置"
+
+msgid "Edit input profile"
+msgstr "编辑输入配置"
+
+msgid "Input"
+msgstr "输入设备"
+
+msgid "Microphone"
+msgstr "麦克风"
+
+msgid "Studio microphone"
+msgstr "录音室麦克风"
+
+msgid "Microphone on an arm"
+msgstr "悬臂麦克风"
+
+msgid "Stage microphone"
+msgstr "舞台麦克风"
+
+msgid "Webcam"
+msgstr "网络摄像头"
+
+msgid "pactl is not installed, so the devices cannot be listed. Install it (pipewire-pulse, pulseaudio-utils or libpulse) and open this window again."
+msgstr "未安装 pactl，因此无法列出设备。请安装它（pipewire-pulse、pulseaudio-utils 或 libpulse），然后重新打开此窗口。"
+
+msgid "Cannot list the devices: %s"
+msgstr "无法列出设备：%s"
+
+msgid "New profile"
+msgstr "新配置"
+
+msgid "%s — not connected"
+msgstr "%s — 未连接"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Icon"
+msgstr "图标"

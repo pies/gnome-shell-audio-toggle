@@ -1,0 +1,176 @@
+# Italian translation of Clever Audio Toggle.
+# SPDX-License-Identifier: MIT
+msgid ""
+msgstr ""
+"Project-Id-Version: Clever Audio Toggle\n"
+"Report-Msgid-Bugs-To: https://ninozaur.com\n"
+"PO-Revision-Date: 2026-12-05 00:00+0100\n"
+"Last-Translator: Ninozaur <https://ninozaur.com>\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Clever Audio Toggle"
+msgstr "Clever Audio Toggle"
+
+msgid "Clever Audio Toggle: no output profiles yet"
+msgstr "Clever Audio Toggle: ancora nessun profilo di uscita"
+
+msgid "Clever Audio Toggle: the output in use is in no profile"
+msgstr "Clever Audio Toggle: l’uscita in uso non è in nessun profilo"
+
+msgid "None of the output profiles’ devices is connected"
+msgstr "Nessun dispositivo dei profili di uscita è collegato"
+
+msgid "Clever Audio Toggle (input)"
+msgstr "Clever Audio Toggle (ingresso)"
+
+msgid "Clever Audio Toggle: no input profiles yet"
+msgstr "Clever Audio Toggle: ancora nessun profilo di ingresso"
+
+msgid "Clever Audio Toggle: the input in use is in no profile"
+msgstr "Clever Audio Toggle: l’ingresso in uso non è in nessun profilo"
+
+msgid "None of the input profiles’ devices is connected"
+msgstr "Nessun dispositivo dei profili di ingresso è collegato"
+
+msgid "Outputs"
+msgstr "Uscite"
+
+msgid "Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
+msgstr "Un clic sinistro sull’icona della barra superiore passa alla successiva uscita collegata. Il clic destro apre questa finestra. Trascina un profilo per cambiare l’ordine (o Alt+↑ e Alt+↓)."
+
+msgid "Add output profile"
+msgstr "Aggiungi profilo di uscita"
+
+msgid "Edit output profile"
+msgstr "Modifica profilo di uscita"
+
+msgid "Output"
+msgstr "Uscita"
+
+msgid "Headphones"
+msgstr "Cuffie"
+
+msgid "Headset"
+msgstr "Cuffie con microfono"
+
+msgid "Earbuds"
+msgstr "Auricolari"
+
+msgid "Speaker box"
+msgstr "Cassa"
+
+msgid "Speaker pair"
+msgstr "Coppia di casse"
+
+msgid "Tower speaker"
+msgstr "Cassa a torre"
+
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+msgid "Smart speaker"
+msgstr "Altoparlante intelligente"
+
+msgid "Soundbar"
+msgstr "Soundbar"
+
+msgid "Laptop"
+msgstr "Portatile"
+
+msgid "Phone"
+msgstr "Telefono"
+
+msgid "Sound card"
+msgstr "Scheda audio"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Headphones 1"
+msgstr "Cuffie 1"
+
+msgid "Headphones 2"
+msgstr "Cuffie 2"
+
+msgid "Headphones 3"
+msgstr "Cuffie 3"
+
+msgid "Headphones 4"
+msgstr "Cuffie 4"
+
+msgid "Headphones 5"
+msgstr "Cuffie 5"
+
+msgid "Speaker box 1"
+msgstr "Cassa 1"
+
+msgid "Speaker box 2"
+msgstr "Cassa 2"
+
+msgid "Speaker box 3"
+msgstr "Cassa 3"
+
+msgid "Speaker box 4"
+msgstr "Cassa 4"
+
+msgid "Speaker box 5"
+msgstr "Cassa 5"
+
+msgid "Inputs"
+msgstr "Ingressi"
+
+msgid "With at least one input profile, a second top-bar icon switches between them the same way."
+msgstr "Con almeno un profilo di ingresso, una seconda icona nella barra superiore passa dall’uno all’altro allo stesso modo."
+
+msgid "Add input profile"
+msgstr "Aggiungi profilo di ingresso"
+
+msgid "Edit input profile"
+msgstr "Modifica profilo di ingresso"
+
+msgid "Input"
+msgstr "Ingresso"
+
+msgid "Microphone"
+msgstr "Microfono"
+
+msgid "Studio microphone"
+msgstr "Microfono da studio"
+
+msgid "Microphone on an arm"
+msgstr "Microfono su braccio"
+
+msgid "Stage microphone"
+msgstr "Microfono da palco"
+
+msgid "Webcam"
+msgstr "Webcam"
+
+msgid "pactl is not installed, so the devices cannot be listed. Install it (pipewire-pulse, pulseaudio-utils or libpulse) and open this window again."
+msgstr "pactl non è installato, quindi non è possibile elencare i dispositivi. Installalo (pipewire-pulse, pulseaudio-utils o libpulse) e riapri questa finestra."
+
+msgid "Cannot list the devices: %s"
+msgstr "Impossibile elencare i dispositivi: %s"
+
+msgid "New profile"
+msgstr "Nuovo profilo"
+
+msgid "%s — not connected"
+msgstr "%s — non collegato"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "Remove"
+msgstr "Rimuovi"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Icon"
+msgstr "Icona"

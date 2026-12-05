@@ -17,6 +17,7 @@ microphone.
   and speakers (1–5) for several of the same kind.
 - Outputs and inputs have separate profiles. The input icon shows only once there is an input profile,
   always to the right of the output icon.
+- In English, Polish, Ukrainian, German, French, Spanish, Brazilian Portuguese, Italian, Simplified Chinese and Japanese, following the desktop's language.
 - Right-click opens the settings, where you add and edit profiles, and drag them into order. With no
   output profiles yet, a click opens them too.
 
@@ -29,11 +30,24 @@ distribution). Keyboard: focus the top bar (Ctrl+Alt+Tab) and press Enter or Spa
 git clone https://github.com/pies/gnome-shell-audio-toggle
 cd gnome-shell-audio-toggle
 glib-compile-schemas schemas
+# The translations (needs gettext)
+for po in po/*.po; do l=$(basename "$po" .po); mkdir -p locale/$l/LC_MESSAGES; msgfmt -o locale/$l/LC_MESSAGES/ninozaur-audio-toggle.mo "$po"; done
 mkdir -p ~/.local/share/gnome-shell/extensions
 ln -s "$PWD" ~/.local/share/gnome-shell/extensions/audio-toggle@ninozaur.com
 ```
 
 Log out and back in, then: `gnome-extensions enable audio-toggle@ninozaur.com`.
+
+## Translations
+
+The texts are in `po/`. After changing the code, update the template and the translations:
+
+```sh
+xgettext --from-code=UTF-8 --language=JavaScript -k_ -kN_ --no-location -o po/ninozaur-audio-toggle.pot *.js
+for po in po/*.po; do msgmerge -U --backup=none "$po" po/ninozaur-audio-toggle.pot; done
+```
+
+A new language is a new `po/<language>.po`; pull requests are welcome.
 
 ## License
 

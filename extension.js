@@ -9,7 +9,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
-import {KINDS, normSink, readProfiles} from './common.js';
+import {_, KINDS, normSink, readProfiles} from './common.js';
 
 // How the mixer lists, reports and sets the default device of each kind.
 const MIXER = {
@@ -27,13 +27,30 @@ const MIXER = {
     },
 };
 
+// What the icon of each kind says: its accessible name, and when no profile's device is connected.
+// Whole sentences per kind, so each language can word them its own way.
+const TEXT = {
+    output: {
+        title: () => _('Clever Audio Toggle'),
+        noProfiles: () => _('Clever Audio Toggle: no output profiles yet'),
+        unknown: () => _('Clever Audio Toggle: the output in use is in no profile'),
+        noneConnected: () => _('None of the output profiles’ devices is connected'),
+    },
+    input: {
+        title: () => _('Clever Audio Toggle (input)'),
+        noProfiles: () => _('Clever Audio Toggle: no input profiles yet'),
+        unknown: () => _('Clever Audio Toggle: the input in use is in no profile'),
+        noneConnected: () => _('None of the input profiles’ devices is connected'),
+    },
+};
+
 // One icon, for one kind of profile, inside the shared top-bar button.
 class Toggle {
     constructor(extension, kindName, box) {
         this._ext = extension;
         this._kind = KINDS[kindName];
         this._mixerKind = MIXER[kindName];
-        this._title = kindName === 'input' ? 'Clever Audio Toggle (input)' : 'Clever Audio Toggle';
+        this._text = TEXT[kindName];
         this._icon = new St.Icon({style_class: 'system-status-icon'});
         // A button of its own, so each icon has its own clicks and keyboard focus.
         this._button = new St.Button({
@@ -102,7 +119,7 @@ class Toggle {
             this.update();
             return;
         }
-        Main.notify(this._title, `None of the ${this._kind.noun} profiles’ devices is connected`);
+        Main.notify(this._text.title(), this._text.noneConnected());
     }
 
     update() {
@@ -114,8 +131,7 @@ class Toggle {
         // Profiles set up, but the device in use is in none of them: a faded icon.
         const unknown = !p && profiles.length > 0;
         this._icon.opacity = unknown ? 128 : 255;
-        this._button.accessible_name = p?.name ??
-            (unknown ? `${this._title}: the ${this._kind.noun} in use is in no profile` : `${this._title}: no profiles yet`);
+        this._button.accessible_name = p?.name ?? (unknown ? this._text.unknown() : this._text.noProfiles());
     }
 }
 

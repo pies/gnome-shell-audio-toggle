@@ -6,42 +6,46 @@ import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
-import {KINDS, normSink, readProfiles} from './common.js';
+import {_, KINDS, normSink, readProfiles} from './common.js';
+
+// Marks text for translation where it is defined; _() translates it where it is shown.
+const N_ = s => s;
 
 // What the settings window shows for each kind: the list's title and text, the device word, the
 // pactl list, the icons to choose from and a new profile's icon.
 const UI = {
     output: {
-        title: 'Outputs',
-        description: 'Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. ' +
-            'Drag a profile to change the order (or Alt+Up and Alt+Down).',
-        device: 'Output',
+        title: N_('Outputs'),
+        description: N_('Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down).'),
+        add: N_('Add output profile'),
+        editTitle: N_('Edit output profile'),
+        device: N_('Output'),
         pactl: 'sinks',
         // The numbered ones last.
         icons: [
-            ['Headphones', 'audio-headphones-symbolic'],
-            ['Headset', 'audio-headset-symbolic'],
-            ['Earbuds', 'earbuds-symbolic'],
-            ['Speaker box', 'speaker-box-symbolic'],
-            ['Speaker pair', 'speaker-pair-symbolic'],
-            ['Tower speaker', 'tower-speaker-symbolic'],
-            ['Subwoofer', 'subwoofer-symbolic'],
-            ['Smart speaker', 'smart-speaker-symbolic'],
-            ['Soundbar', 'soundbar-symbolic'],
-            ['Laptop', 'laptop-symbolic'],
-            ['Phone', 'phone-symbolic'],
-            ['Sound card', 'audio-card-symbolic'],
-            ['Bluetooth', 'bluetooth-active-symbolic'],
-            ['Headphones 1', 'headphones-1-symbolic'],
-            ['Headphones 2', 'headphones-2-symbolic'],
-            ['Headphones 3', 'headphones-3-symbolic'],
-            ['Headphones 4', 'headphones-4-symbolic'],
-            ['Headphones 5', 'headphones-5-symbolic'],
-            ['Speaker box 1', 'speaker-box-1-symbolic'],
-            ['Speaker box 2', 'speaker-box-2-symbolic'],
-            ['Speaker box 3', 'speaker-box-3-symbolic'],
-            ['Speaker box 4', 'speaker-box-4-symbolic'],
-            ['Speaker box 5', 'speaker-box-5-symbolic'],
+            [N_('Headphones'), 'audio-headphones-symbolic'],
+            [N_('Headset'), 'audio-headset-symbolic'],
+            [N_('Earbuds'), 'earbuds-symbolic'],
+            [N_('Speaker box'), 'speaker-box-symbolic'],
+            [N_('Speaker pair'), 'speaker-pair-symbolic'],
+            [N_('Tower speaker'), 'tower-speaker-symbolic'],
+            [N_('Subwoofer'), 'subwoofer-symbolic'],
+            [N_('Smart speaker'), 'smart-speaker-symbolic'],
+            [N_('Soundbar'), 'soundbar-symbolic'],
+            [N_('Laptop'), 'laptop-symbolic'],
+            [N_('Phone'), 'phone-symbolic'],
+            [N_('Sound card'), 'audio-card-symbolic'],
+            [N_('Bluetooth'), 'bluetooth-active-symbolic'],
+            [N_('Headphones 1'), 'headphones-1-symbolic'],
+            [N_('Headphones 2'), 'headphones-2-symbolic'],
+            [N_('Headphones 3'), 'headphones-3-symbolic'],
+            [N_('Headphones 4'), 'headphones-4-symbolic'],
+            [N_('Headphones 5'), 'headphones-5-symbolic'],
+            [N_('Speaker box 1'), 'speaker-box-1-symbolic'],
+            [N_('Speaker box 2'), 'speaker-box-2-symbolic'],
+            [N_('Speaker box 3'), 'speaker-box-3-symbolic'],
+            [N_('Speaker box 4'), 'speaker-box-4-symbolic'],
+            [N_('Speaker box 5'), 'speaker-box-5-symbolic'],
         ],
         // When a guessed icon is already used: the next ones to try, before any other free icon.
         similar: {
@@ -57,22 +61,24 @@ const UI = {
         newIcon: 'speaker-box-symbolic',
     },
     input: {
-        title: 'Inputs',
-        description: 'With at least one input profile, a second top-bar icon switches between them the same way.',
-        device: 'Input',
+        title: N_('Inputs'),
+        description: N_('With at least one input profile, a second top-bar icon switches between them the same way.'),
+        add: N_('Add input profile'),
+        editTitle: N_('Edit input profile'),
+        device: N_('Input'),
         pactl: 'sources',
         icons: [
-            ['Microphone', 'audio-input-microphone-symbolic'],
-            ['Studio microphone', 'studio-microphone-symbolic'],
-            ['Microphone on an arm', 'desk-microphone-symbolic'],
-            ['Stage microphone', 'stage-microphone-symbolic'],
-            ['Headset', 'audio-headset-symbolic'],
-            ['Earbuds', 'earbuds-symbolic'],
-            ['Webcam', 'camera-web-symbolic'],
-            ['Laptop', 'laptop-symbolic'],
-            ['Phone', 'phone-symbolic'],
-            ['Bluetooth', 'bluetooth-active-symbolic'],
-            ['Sound card', 'audio-card-symbolic'],
+            [N_('Microphone'), 'audio-input-microphone-symbolic'],
+            [N_('Studio microphone'), 'studio-microphone-symbolic'],
+            [N_('Microphone on an arm'), 'desk-microphone-symbolic'],
+            [N_('Stage microphone'), 'stage-microphone-symbolic'],
+            [N_('Headset'), 'audio-headset-symbolic'],
+            [N_('Earbuds'), 'earbuds-symbolic'],
+            [N_('Webcam'), 'camera-web-symbolic'],
+            [N_('Laptop'), 'laptop-symbolic'],
+            [N_('Phone'), 'phone-symbolic'],
+            [N_('Bluetooth'), 'bluetooth-active-symbolic'],
+            [N_('Sound card'), 'audio-card-symbolic'],
         ],
         similar: {
             'audio-input-microphone-symbolic': ['studio-microphone-symbolic', 'desk-microphone-symbolic',
@@ -89,7 +95,9 @@ const NAME_SAVE_DELAY_MS = 500;
 
 // A short profile name for a device: "FiiO K3 Analogue Stereo" → "FiiO K3".
 function shortName(description) {
-    return description.replace(/\s+(Analogue|Analog|Digital)\s+(Stereo|Mono|Surround)\b.*$/i, '').trim() || description;
+    // English and Polish device descriptions; others stay whole.
+    return description.replace(/\s+(Analogue|Analog|Digital|Analogowe|Cyfrowe)\s+(Stereo|Mono|Surround)\b.*$/i, '').trim() ||
+        description;
 }
 
 // An icon for a device or port, from its type and names.
@@ -138,8 +146,8 @@ async function listDevices(kindName) {
         logError(e, 'Clever Audio Toggle: pactl');
         const missing = e.matches?.(GLib.SpawnError, GLib.SpawnError.NOENT);
         return {devices: [], error: missing
-            ? 'pactl is not installed, so the devices cannot be listed. Install it (pipewire-pulse, pulseaudio-utils or libpulse) and open this window again.'
-            : `Cannot list the devices: ${e.message}`};
+            ? _('pactl is not installed, so the devices cannot be listed. Install it (pipewire-pulse, pulseaudio-utils or libpulse) and open this window again.')
+            : _('Cannot list the devices: %s').replace('%s', e.message)};
     }
 }
 
@@ -185,7 +193,7 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
     _profileGroup(settings, kindName, window, showProblem) {
         const kind = KINDS[kindName];
         const ui = UI[kindName];
-        const group = new Adw.PreferencesGroup({title: ui.title, description: ui.description});
+        const group = new Adw.PreferencesGroup({title: _(ui.title), description: _(ui.description)});
 
         let profiles = readProfiles(settings, kind);
         let rows = [];
@@ -266,12 +274,12 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
             await rebuild();
         };
 
-        const addButton = iconButton('list-add-symbolic', `Add ${kind.noun} profile`, async () => {
+        const addButton = iconButton('list-add-symbolic', _(ui.add), async () => {
             const d = (await listDevices(kindName)).devices[0];
             const icon = pickIcon(ui, d?.icon ?? ui.newIcon, new Set(profiles.map(x => x.icon)));
             if (!icon)
                 return;
-            profiles.push({name: d?.name ?? 'New profile', icon, sink: d?.sink ?? '', port: d?.port ?? ''});
+            profiles.push({name: d?.name ?? _('New profile'), icon, sink: d?.sink ?? '', port: d?.port ?? ''});
             save();
             rebuild(profiles.length - 1);
         });
@@ -294,7 +302,7 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         if (sel < 0)
             sel = choices.findIndex(o => normSink(o.sink) === normSink(p.sink) && !p.port);
         if (sel < 0 && p.sink) {
-            choices.push({sink: p.sink, port: p.port, label: `${p.sink}${p.port ? ` (${p.port})` : ''} — not connected`});
+            choices.push({sink: p.sink, port: p.port, label: _('%s — not connected').replace('%s', `${p.sink}${p.port ? ` (${p.port})` : ''}`)});
             sel = choices.length - 1;
         }
         row.subtitle = choices[sel]?.label ?? '';
@@ -302,8 +310,8 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         const edit = () => this._edit(row, rowIcon, p, choices, Math.max(sel, 0), ui, actions);
         editors.push(edit);
         row.connect('activated', edit);
-        row.add_suffix(iconButton('document-edit-symbolic', 'Edit', edit));
-        row.add_suffix(iconButton('user-trash-symbolic', 'Remove', () => actions.remove()));
+        row.add_suffix(iconButton('document-edit-symbolic', _('Edit'), edit));
+        row.add_suffix(iconButton('user-trash-symbolic', _('Remove'), () => actions.remove()));
 
         // Drag a row onto another of the same list to put it there. The dragged value is the
         // list's settings key and the row's index, so a drop on the other list does nothing.
@@ -355,7 +363,7 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
     _edit(row, rowIcon, p, choices, selected, ui, actions) {
         const group = new Adw.PreferencesGroup();
 
-        const nameRow = new Adw.EntryRow({title: 'Name', text: p.name});
+        const nameRow = new Adw.EntryRow({title: _('Name'), text: p.name});
         nameRow.connect('changed', () => {
             p.name = nameRow.text;
             row.title = p.name;
@@ -363,7 +371,7 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         });
         group.add(nameRow);
 
-        const devRow = new Adw.ComboRow({title: ui.device, model: Gtk.StringList.new(choices.map(c => c.label))});
+        const devRow = new Adw.ComboRow({title: _(ui.device), model: Gtk.StringList.new(choices.map(c => c.label))});
         devRow.selected = selected;
         devRow.connect('notify::selected', () => {
             const c = choices[devRow.selected];
@@ -378,7 +386,7 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
 
         // Icons another profile in the list uses aren't offered; this profile's own always is.
         const taken = actions.iconsTaken(p);
-        const icons = ui.icons.filter(([, n]) => n === p.icon || !taken.has(n));
+        const icons = ui.icons.filter(([, n]) => n === p.icon || !taken.has(n)).map(([l, n]) => [_(l), n]);
         if (!icons.some(([, n]) => n === p.icon))
             icons.push([p.icon, p.icon]);
         // Each choice shows its icon and name.
@@ -396,7 +404,7 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
             item.child.get_first_child().icon_name = iconOf.get(label);
             item.child.get_last_child().label = label;
         });
-        const iconRow = new Adw.ComboRow({title: 'Icon', model: Gtk.StringList.new(icons.map(([l]) => l)), factory});
+        const iconRow = new Adw.ComboRow({title: _('Icon'), model: Gtk.StringList.new(icons.map(([l]) => l)), factory});
         // Set after creating: given to the constructor, the selection can be reset to the first item.
         iconRow.selected = icons.findIndex(([, n]) => n === p.icon);
         iconRow.connect('notify::selected', () => {
@@ -410,7 +418,7 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         page.add(group);
         const view = new Adw.ToolbarView({content: page});
         view.add_top_bar(new Adw.HeaderBar());
-        const dialog = new Adw.Dialog({title: `Edit ${ui.device.toLowerCase()} profile`, child: view, content_width: 480});
+        const dialog = new Adw.Dialog({title: _(ui.editTitle), child: view, content_width: 480});
         // A name still being typed is saved when the dialog closes.
         dialog.connect('closed', () => actions.save());
         dialog.present(row.get_root());

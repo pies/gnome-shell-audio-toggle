@@ -1,0 +1,176 @@
+# Ukrainian translation of Clever Audio Toggle.
+# SPDX-License-Identifier: MIT
+msgid ""
+msgstr ""
+"Project-Id-Version: Clever Audio Toggle\n"
+"Report-Msgid-Bugs-To: https://ninozaur.com\n"
+"PO-Revision-Date: 2026-12-05 00:00+0100\n"
+"Last-Translator: Ninozaur <https://ninozaur.com>\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Clever Audio Toggle"
+msgstr "Clever Audio Toggle"
+
+msgid "Clever Audio Toggle: no output profiles yet"
+msgstr "Clever Audio Toggle: ще немає профілів виходу"
+
+msgid "Clever Audio Toggle: the output in use is in no profile"
+msgstr "Clever Audio Toggle: поточного виходу немає в жодному профілі"
+
+msgid "None of the output profiles’ devices is connected"
+msgstr "Жоден пристрій із профілів виходу не під’єднано"
+
+msgid "Clever Audio Toggle (input)"
+msgstr "Clever Audio Toggle (вхід)"
+
+msgid "Clever Audio Toggle: no input profiles yet"
+msgstr "Clever Audio Toggle: ще немає профілів входу"
+
+msgid "Clever Audio Toggle: the input in use is in no profile"
+msgstr "Clever Audio Toggle: поточного входу немає в жодному профілі"
+
+msgid "None of the input profiles’ devices is connected"
+msgstr "Жоден пристрій із профілів входу не під’єднано"
+
+msgid "Outputs"
+msgstr "Виходи"
+
+msgid "Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
+msgstr "Клацніть лівою кнопкою на значку у верхній панелі, щоб перемкнутися на наступний під’єднаний вихід. Права кнопка відкриває це вікно. Перетягніть профіль, щоб змінити порядок (або Alt+↑ і Alt+↓)."
+
+msgid "Add output profile"
+msgstr "Додати профіль виходу"
+
+msgid "Edit output profile"
+msgstr "Редагувати профіль виходу"
+
+msgid "Output"
+msgstr "Вихід"
+
+msgid "Headphones"
+msgstr "Навушники"
+
+msgid "Headset"
+msgstr "Гарнітура"
+
+msgid "Earbuds"
+msgstr "Навушники-вкладиші"
+
+msgid "Speaker box"
+msgstr "Колонка"
+
+msgid "Speaker pair"
+msgstr "Пара колонок"
+
+msgid "Tower speaker"
+msgstr "Підлогова колонка"
+
+msgid "Subwoofer"
+msgstr "Сабвуфер"
+
+msgid "Smart speaker"
+msgstr "Розумна колонка"
+
+msgid "Soundbar"
+msgstr "Саундбар"
+
+msgid "Laptop"
+msgstr "Ноутбук"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Sound card"
+msgstr "Звукова карта"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Headphones 1"
+msgstr "Навушники 1"
+
+msgid "Headphones 2"
+msgstr "Навушники 2"
+
+msgid "Headphones 3"
+msgstr "Навушники 3"
+
+msgid "Headphones 4"
+msgstr "Навушники 4"
+
+msgid "Headphones 5"
+msgstr "Навушники 5"
+
+msgid "Speaker box 1"
+msgstr "Колонка 1"
+
+msgid "Speaker box 2"
+msgstr "Колонка 2"
+
+msgid "Speaker box 3"
+msgstr "Колонка 3"
+
+msgid "Speaker box 4"
+msgstr "Колонка 4"
+
+msgid "Speaker box 5"
+msgstr "Колонка 5"
+
+msgid "Inputs"
+msgstr "Входи"
+
+msgid "With at least one input profile, a second top-bar icon switches between them the same way."
+msgstr "Якщо є хоча б один профіль входу, другий значок у верхній панелі так само перемикає між ними."
+
+msgid "Add input profile"
+msgstr "Додати профіль входу"
+
+msgid "Edit input profile"
+msgstr "Редагувати профіль входу"
+
+msgid "Input"
+msgstr "Вхід"
+
+msgid "Microphone"
+msgstr "Мікрофон"
+
+msgid "Studio microphone"
+msgstr "Студійний мікрофон"
+
+msgid "Microphone on an arm"
+msgstr "Мікрофон на кронштейні"
+
+msgid "Stage microphone"
+msgstr "Сценічний мікрофон"
+
+msgid "Webcam"
+msgstr "Вебкамера"
+
+msgid "pactl is not installed, so the devices cannot be listed. Install it (pipewire-pulse, pulseaudio-utils or libpulse) and open this window again."
+msgstr "pactl не встановлено, тому не вдається показати пристрої. Встановіть його (pipewire-pulse, pulseaudio-utils або libpulse) і знову відкрийте це вікно."
+
+msgid "Cannot list the devices: %s"
+msgstr "Не вдається показати пристрої: %s"
+
+msgid "New profile"
+msgstr "Новий профіль"
+
+msgid "%s — not connected"
+msgstr "%s — не під’єднано"
+
+msgid "Edit"
+msgstr "Редагувати"
+
+msgid "Remove"
+msgstr "Вилучити"
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Icon"
+msgstr "Значок"
