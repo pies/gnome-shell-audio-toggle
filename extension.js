@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
-// Two top-bar icons, one for the output and one for the input (shown only when there are input
-// profiles). Left click: switch to the next profile whose device is connected. Right click: open
-// the settings. PipeWire moves streams that follow the default to the new device.
+// Two icons in one top-bar button, output then input (the input one only when there are input
+// profiles). Left click on an icon: switch to its next profile whose device is connected. Right
+// click: open the settings. PipeWire moves streams that follow the default to the new device.
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import St from 'gi://St';
@@ -27,38 +27,28 @@ const MIXER = {
     },
 };
 
-// One top-bar button for one kind of profile.
+// One icon, for one kind of profile, inside the shared top-bar button.
 class Toggle {
-    constructor(extension, kindName, role) {
+    constructor(extension, kindName, box) {
         this._ext = extension;
         this._kind = KINDS[kindName];
         this._mixerKind = MIXER[kindName];
         this._title = kindName === 'input' ? 'Clever Audio Toggle (input)' : 'Clever Audio Toggle';
-        this._button = new PanelMenu.Button(0.5, this._title, true);
         this._icon = new St.Icon({style_class: 'system-status-icon'});
-        this._button.add_child(this._icon);
-        this._button.connectObject(
-            'button-press-event', (_a, event) => {
-                if (event.get_button() === Clutter.BUTTON_SECONDARY)
-                    extension.openPreferences();
-                else
-                    this.next();
-                return Clutter.EVENT_STOP;
-            },
-            'key-press-event', (_a, event) => {
-                const key = event.get_key_symbol();
-                if (key !== Clutter.KEY_Return && key !== Clutter.KEY_KP_Enter && key !== Clutter.KEY_space)
-                    return Clutter.EVENT_PROPAGATE;
+        // A button of its own, so each icon has its own clicks and keyboard focus.
+        this._button = new St.Button({
+            style_class: 'ninozaur-audio-toggle-icon',
+            child: this._icon,
+            can_focus: true,
+            button_mask: St.ButtonMask.ONE | St.ButtonMask.THREE,
+        });
+        this._button.connectObject('clicked', (_b, mouseButton) => {
+            if (mouseButton === Clutter.BUTTON_SECONDARY)
+                extension.openPreferences();
+            else
                 this.next();
-                return Clutter.EVENT_STOP;
-            },
-            'touch-event', (_a, event) => {
-                if (event.type() === Clutter.EventType.TOUCH_BEGIN)
-                    this.next();
-                return Clutter.EVENT_STOP;
-            },
-            this);
-        Main.panel.addToStatusArea(role, this._button);
+        }, this);
+        box.add_child(this._button);
     }
 
     destroy() {
@@ -139,10 +129,20 @@ export default class AudioToggle extends Extension {
         for (const info of dir.enumerate_children('standard::name', Gio.FileQueryInfoFlags.NONE, null))
             this._ownIcons.add(info.get_name().replace(/\.svg$/, ''));
 
+        // One top-bar button holding both icons, close together like the system ones: output, then input.
+        this._panelButton = new PanelMenu.Button(0.5, 'Clever Audio Toggle', true);
+        // The icons inside take the focus, the clicks and the hover highlight, each its own.
+        this._panelButton.can_focus = false;
+        this._panelButton.reactive = false;
+        this._panelButton.track_hover = false;
+        this._panelButton.add_style_class_name('ninozaur-audio-toggle');
+        this._box = new St.BoxLayout({style_class: 'panel-status-indicators-box'});
+        this._panelButton.add_child(this._box);
         this._toggles = [
-            new Toggle(this, 'output', this.uuid),
-            new Toggle(this, 'input', `${this.uuid}-input`),
+            new Toggle(this, 'output', this._box),
+            new Toggle(this, 'input', this._box),
         ];
+        Main.panel.addToStatusArea(this.uuid, this._panelButton);
         const update = () => this._toggles.forEach(t => t.update());
         this.mixer.connectObject(
             ...[...MIXER.output.signals, ...MIXER.input.signals, 'stream-added', 'stream-removed', 'state-changed']
@@ -160,6 +160,10 @@ export default class AudioToggle extends Extension {
         this.settings.disconnectObject(this);
         this._toggles.forEach(t => t.destroy());
         this._toggles = null;
+        this._box.destroy();
+        this._box = null;
+        this._panelButton.destroy();
+        this._panelButton = null;
         this.mixer = null;
         this.settings = null;
         this._ownIcons = null;

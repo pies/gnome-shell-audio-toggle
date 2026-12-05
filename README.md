@@ -15,7 +15,8 @@ microphone.
 - Each icon is used once per list, so the top-bar icon always tells which profile is on. There are
   icons for headphones, earbuds, several kinds of speakers and microphones, and numbered headphones
   and speakers (1–5) for several of the same kind.
-- Outputs and inputs have separate profiles. The input icon shows only once there is an input profile.
+- Outputs and inputs have separate profiles. The input icon shows only once there is an input profile,
+  always to the right of the output icon.
 - Right-click opens the settings, where you add and edit profiles, and drag them into order. With no
   output profiles yet, a click opens them too.
 
