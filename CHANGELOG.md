@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The hover highlight round each icon is as wide as on the system's own icon-only buttons.
+
 ## 1.1 (2026-12-10)
 
 - Inputs too: a second top-bar icon switches the microphone between input profiles. It shows once there is an input profile.

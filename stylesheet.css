@@ -11,9 +11,10 @@
 }
 
 /* Each icon is a top-bar button of its own, so the theme draws its highlight like the system ones'.
-   Only the width is set here: the icons sit as close as the system ones. */
+   7px each side makes the highlight about 30px wide round a 16px icon, as wide as the theme's
+   own icon-only buttons (a round highlight, not a narrow upright one). */
 #panel .panel-button.ninozaur-audio-toggle-icon {
-    padding: 0 3px;
+    padding: 0 7px;
 }
 
 /* The theme takes this off only for icons directly in a box; ours are inside buttons. */
