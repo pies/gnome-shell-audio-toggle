@@ -18,6 +18,8 @@ microphone.
 - The icon is faded when the device in use is in none of the profiles.
 - In the settings, a profile whose device is paired Bluetooth headphones or speakers has a Connect or
   Disconnect button.
+- Each profile in the settings shows what its sound is like: e.g. 48 kHz · 32-bit · stereo, or for
+  Bluetooth "Music mode (A2DP), LDAC codec" or "Headset mode (HSP/HFP), mSBC codec: mono, call quality".
 - Each icon is used once per list, so the top-bar icon always tells which profile is on. There are
   icons for headphones, earbuds, several kinds of speakers and microphones, and numbered headphones
   and speakers (1–5) for several of the same kind.

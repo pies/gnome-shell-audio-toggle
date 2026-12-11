@@ -172,6 +172,33 @@ msgstr "Perfil nuevo"
 msgid "%s — not connected"
 msgstr "%s — no conectado"
 
+msgid "%s kHz"
+msgstr "%s kHz"
+
+msgid "Music mode (A2DP), %s codec"
+msgstr "Modo música (A2DP), códec %s"
+
+msgid "Headset mode (HSP/HFP), %s codec: mono, call quality"
+msgstr "Modo auriculares con micrófono (HSP/HFP), códec %s: mono, calidad de llamada"
+
+msgid "Music mode is available."
+msgstr "El modo música está disponible."
+
+msgid "%s-bit float"
+msgstr "%s bits en coma flotante"
+
+msgid "%s-bit"
+msgstr "%s bits"
+
+msgid "mono"
+msgstr "mono"
+
+msgid "stereo"
+msgstr "estéreo"
+
+msgid "%s channels"
+msgstr "%s canales"
+
 msgid "Connect"
 msgstr "Conectar"
 

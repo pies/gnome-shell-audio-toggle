@@ -182,6 +182,33 @@ msgstr ""
 msgid "%s — not connected"
 msgstr ""
 
+msgid "%s kHz"
+msgstr ""
+
+msgid "Music mode (A2DP), %s codec"
+msgstr ""
+
+msgid "Headset mode (HSP/HFP), %s codec: mono, call quality"
+msgstr ""
+
+msgid "Music mode is available."
+msgstr ""
+
+msgid "%s-bit float"
+msgstr ""
+
+msgid "%s-bit"
+msgstr ""
+
+msgid "mono"
+msgstr ""
+
+msgid "stereo"
+msgstr ""
+
+msgid "%s channels"
+msgstr ""
+
 msgid "Connect"
 msgstr ""
 

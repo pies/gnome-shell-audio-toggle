@@ -116,15 +116,63 @@ function guessIcon(kindName, text, bus) {
 
 // Connected devices of one kind from PipeWire (through pactl): one entry per port when a device has
 // several. Inputs leave out the monitors (each output's copy of what it plays). Returns {devices, error}.
+async function pactlJson(what) {
+    const proc = Gio.Subprocess.new(['pactl', '-f', 'json', 'list', what],
+        Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE);
+    const [out, err] = await proc.communicate_utf8_async(null, null);
+    if (!proc.get_successful())
+        throw new Error(err.trim() || `pactl exited with ${proc.get_exit_status()}`);
+    return JSON.parse(out);
+}
+
+// Sample rates of the Bluetooth headset-mode codecs, in kHz.
+const HEADSET_KHZ = {MSBC: 16, CVSD: 8, 'LC3-SWB': 32, LC3_SWB: 32};
+
+function khz(hz) {
+    return _('%s kHz').replace('%s', (hz / 1000).toLocaleString(undefined, {maximumFractionDigits: 1}));
+}
+
+// What a device's sound is like, in one line. Bluetooth: the card's mode and codec (PipeWire's
+// virtual Bluetooth output always says 48 kHz stereo). Others: rate, sample size and channels.
+function quality(s, cards) {
+    const address = s.properties?.['api.bluez5.address'];
+    if (s.properties?.['device.api'] === 'bluez5' && address) {
+        const card = cards.find(c => c.name === `bluez_card.${address.replace(/:/g, '_')}`);
+        const active = card?.profiles?.[card.active_profile];
+        if (!active)
+            return '';
+        const codec = /codec ([^)]+)\)/.exec(active.description ?? '')?.[1] ?? '';
+        const shownCodec = codec === 'MSBC' ? 'mSBC' : codec;
+        if (card.active_profile.startsWith('a2dp'))
+            return _('Music mode (A2DP), %s codec').replace('%s', shownCodec);
+        if (/^(headset|handsfree)[-_]head[-_]unit/.test(card.active_profile)) {
+            const rate = HEADSET_KHZ[codec];
+            let text = _('Headset mode (HSP/HFP), %s codec: mono, call quality').replace('%s', shownCodec);
+            if (rate)
+                text = `${text} (${khz(rate * 1000)})`;
+            const music = Object.entries(card.profiles).some(([name, cp]) => name.startsWith('a2dp') && cp.available !== false);
+            return music ? `${text}. ${_('Music mode is available.')}` : text;
+        }
+        return '';
+    }
+    // "s32le 2ch 48000Hz"
+    const m = /^(\w+?)(?:le|be)? (\d+)ch (\d+)Hz/.exec(s.sample_specification ?? '');
+    if (!m)
+        return '';
+    const [, format, channels, rate] = m;
+    const bits = /^float(\d+)/.exec(format) ? _('%s-bit float').replace('%s', /\d+/.exec(format)[0])
+        : /^s(\d+)/.exec(format) ? _('%s-bit').replace('%s', /^s(\d+)/.exec(format)[1]) : format;
+    const n = Number(channels);
+    const layout = n === 1 ? _('mono') : n === 2 ? _('stereo') : _('%s channels').replace('%s', String(n));
+    return [khz(Number(rate)), bits, layout].join(' · ');
+}
+
 async function listDevices(kindName) {
     try {
-        const proc = Gio.Subprocess.new(['pactl', '-f', 'json', 'list', UI[kindName].pactl],
-            Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE);
-        const [out, err] = await proc.communicate_utf8_async(null, null);
-        if (!proc.get_successful())
-            throw new Error(err.trim() || `pactl exited with ${proc.get_exit_status()}`);
+        const list = await pactlJson(UI[kindName].pactl);
+        const cards = list.some(s => s.properties?.['device.api'] === 'bluez5') ? await pactlJson('cards') : [];
         const devices = [];
-        for (const s of JSON.parse(out)) {
+        for (const s of list) {
             if (s.properties?.['device.class'] === 'monitor' || s.name.endsWith('.monitor'))
                 continue;
             // `name` and `icon` are suggestions for a new profile.
@@ -133,12 +181,12 @@ async function listDevices(kindName) {
             const formFactor = s.properties?.['device.form_factor'] ?? '';
             if (ports.length <= 1) {
                 const port = ports[0];
-                devices.push({sink: s.name, port: '', label: s.description, name: shortName(s.description),
+                devices.push({sink: s.name, port: '', label: s.description, quality: quality(s, cards), name: shortName(s.description),
                     icon: guessIcon(kindName, `${s.name} ${s.description} ${formFactor} ${port?.type ?? ''} ${port?.name ?? ''}`, bus)});
                 continue;
             }
             for (const p of ports) {
-                devices.push({sink: s.name, port: p.name, label: `${s.description} — ${p.description}`, name: p.description,
+                devices.push({sink: s.name, port: p.name, label: `${s.description} — ${p.description}`, quality: quality(s, cards), name: p.description,
                     icon: guessIcon(kindName, `${s.name} ${p.type ?? ''} ${p.name}`, bus)});
             }
         }
@@ -160,6 +208,13 @@ function pickIcon(ui, guess, used) {
             return icon;
     }
     return null;
+}
+
+// A profile row's subtitle: its device, and on a second line what its sound is like.
+function subtitle(device) {
+    if (!device)
+        return '';
+    return device.quality ? `${device.label}\n${device.quality}` : device.label;
 }
 
 function iconButton(icon, tooltip, onClick) {
@@ -411,7 +466,7 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
             choices.push({sink: p.sink, port: p.port, label: _('%s — not connected').replace('%s', `${p.sink}${p.port ? ` (${p.port})` : ''}`)});
             sel = choices.length - 1;
         }
-        row.subtitle = choices[sel]?.label ?? '';
+        row.subtitle = subtitle(choices[sel]);
 
         const edit = () => this._edit(row, rowIcon, p, choices, Math.max(sel, 0), ui, actions);
         editors.push(edit);
@@ -488,7 +543,7 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
                 return;
             p.sink = c.sink;
             p.port = c.port;
-            row.subtitle = c.label;
+            row.subtitle = subtitle(c);
             actions.save();
         });
         group.add(devRow);

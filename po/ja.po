@@ -172,6 +172,33 @@ msgstr "新しいプロファイル"
 msgid "%s — not connected"
 msgstr "%s — 未接続"
 
+msgid "%s kHz"
+msgstr "%s kHz"
+
+msgid "Music mode (A2DP), %s codec"
+msgstr "音楽モード (A2DP)、%s コーデック"
+
+msgid "Headset mode (HSP/HFP), %s codec: mono, call quality"
+msgstr "ヘッドセットモード (HSP/HFP)、%s コーデック：モノラル、通話品質"
+
+msgid "Music mode is available."
+msgstr "音楽モードが使用できます。"
+
+msgid "%s-bit float"
+msgstr "%s ビット浮動小数点"
+
+msgid "%s-bit"
+msgstr "%s ビット"
+
+msgid "mono"
+msgstr "モノラル"
+
+msgid "stereo"
+msgstr "ステレオ"
+
+msgid "%s channels"
+msgstr "%s チャンネル"
+
 msgid "Connect"
 msgstr "接続"
 

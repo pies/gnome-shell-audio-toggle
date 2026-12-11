@@ -172,6 +172,33 @@ msgstr "新配置"
 msgid "%s — not connected"
 msgstr "%s — 未连接"
 
+msgid "%s kHz"
+msgstr "%s kHz"
+
+msgid "Music mode (A2DP), %s codec"
+msgstr "音乐模式（A2DP），%s 编解码器"
+
+msgid "Headset mode (HSP/HFP), %s codec: mono, call quality"
+msgstr "耳机通话模式（HSP/HFP），%s 编解码器：单声道，通话音质"
+
+msgid "Music mode is available."
+msgstr "音乐模式可用。"
+
+msgid "%s-bit float"
+msgstr "%s 位浮点"
+
+msgid "%s-bit"
+msgstr "%s 位"
+
+msgid "mono"
+msgstr "单声道"
+
+msgid "stereo"
+msgstr "立体声"
+
+msgid "%s channels"
+msgstr "%s 声道"
+
 msgid "Connect"
 msgstr "连接"
 

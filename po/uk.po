@@ -172,6 +172,33 @@ msgstr "Новий профіль"
 msgid "%s — not connected"
 msgstr "%s — не під’єднано"
 
+msgid "%s kHz"
+msgstr "%s кГц"
+
+msgid "Music mode (A2DP), %s codec"
+msgstr "Режим музики (A2DP), кодек %s"
+
+msgid "Headset mode (HSP/HFP), %s codec: mono, call quality"
+msgstr "Режим гарнітури (HSP/HFP), кодек %s: моно, якість дзвінка"
+
+msgid "Music mode is available."
+msgstr "Режим музики доступний."
+
+msgid "%s-bit float"
+msgstr "%s біт з плаваючою комою"
+
+msgid "%s-bit"
+msgstr "%s біт"
+
+msgid "mono"
+msgstr "моно"
+
+msgid "stereo"
+msgstr "стерео"
+
+msgid "%s channels"
+msgstr "каналів: %s"
+
 msgid "Connect"
 msgstr "Під’єднати"
 
