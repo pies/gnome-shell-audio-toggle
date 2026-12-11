@@ -225,3 +225,6 @@ msgstr "Nome"
 
 msgid "Icon"
 msgstr "Ícone"
+
+msgid "Version %s"
+msgstr "Versão %s"

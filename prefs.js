@@ -281,6 +281,28 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         });
         language.add(languageRow);
         addGroup(language);
+
+        // The version at the bottom. From a git checkout (or a copy of one, as development reloads
+        // make), also its commit and date, so an old copy is easy to spot.
+        const about = new Adw.PreferencesGroup();
+        const version = new Gtk.Label({css_classes: ['dim-label', 'caption'], selectable: true,
+            label: _('Version %s').replace('%s', this.metadata['version-name'] ?? String(this.metadata.version ?? ''))});
+        about.add(version);
+        addGroup(about);
+        this._commit().then(commit => {
+            if (commit)
+                version.label = `${version.label} (${commit})`;
+        }).catch(() => {});
+    }
+
+    // "3c495f3, 2026-12-11 22:01" when the extension's folder is a git checkout, else ''.
+    async _commit() {
+        if (!GLib.file_test(`${this.path}/.git`, GLib.FileTest.EXISTS))
+            return '';
+        const proc = Gio.Subprocess.new(['git', '-C', this.path, 'log', '-1', '--format=%h, %cd',
+            '--date=format-local:%Y-%m-%d %H:%M'], Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE);
+        const [out] = await proc.communicate_utf8_async(null, null);
+        return proc.get_successful() ? out.trim() : '';
     }
 
     // The list of one kind's profiles: add, edit, remove, and drag into order.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Settings: the version at the bottom (with the commit when run from a git checkout).
 - Settings: under each profile, what its sound is like: sample rate, sample size and channels, or for Bluetooth the mode (music or headset) and codec.
 - Headphone and soundbar icons are centred (they sat 1–2 px low).
 - The hover highlight round each icon is as wide as on the system's own icon-only buttons.

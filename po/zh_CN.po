@@ -225,3 +225,6 @@ msgstr "名称"
 
 msgid "Icon"
 msgstr "图标"
+
+msgid "Version %s"
+msgstr "版本 %s"
