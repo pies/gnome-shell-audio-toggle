@@ -22,8 +22,14 @@ msgstr "Clever Audio Toggle: nie ma jeszcze profili wyjść"
 msgid "Clever Audio Toggle: the output in use is in no profile"
 msgstr "Clever Audio Toggle: używanego wyjścia nie ma w żadnym profilu"
 
-msgid "None of the output profiles’ devices is connected"
-msgstr "Żadne urządzenie z profili wyjść nie jest podłączone"
+msgid "%s is not connected. It will be used as soon as it connects."
+msgstr "%s nie jest podłączone. Zostanie użyte, gdy tylko się połączy."
+
+msgid "%s is in headset mode: mono, call quality. Music mode is available in Settings → Sound."
+msgstr "%s działa w trybie zestawu słuchawkowego: mono, jakość rozmowy. Tryb muzyki jest dostępny w Ustawienia → Dźwięk."
+
+msgid "%s is in headset mode: mono, call quality. The connection offers no music mode now; turning the device off and on usually brings it back."
+msgstr "%s działa w trybie zestawu słuchawkowego: mono, jakość rozmowy. Połączenie nie oferuje teraz trybu muzyki; zwykle przywraca go wyłączenie i włączenie urządzenia."
 
 msgid "Clever Audio Toggle (input)"
 msgstr "Clever Audio Toggle (wejście)"
@@ -34,14 +40,11 @@ msgstr "Clever Audio Toggle: nie ma jeszcze profili wejść"
 msgid "Clever Audio Toggle: the input in use is in no profile"
 msgstr "Clever Audio Toggle: używanego wejścia nie ma w żadnym profilu"
 
-msgid "None of the input profiles’ devices is connected"
-msgstr "Żadne urządzenie z profili wejść nie jest podłączone"
-
 msgid "Outputs"
 msgstr "Wyjścia"
 
-msgid "Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
-msgstr "Kliknij ikonę na górnym pasku lewym przyciskiem, aby przełączyć na następne podłączone wyjście. Prawy przycisk otwiera to okno. Przeciągnij profil, aby zmienić kolejność (albo Alt+↑ i Alt+↓)."
+msgid "Left-click the top-bar icon to switch to the next output; one that is not connected turns the icon red and is used once it connects. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
+msgstr "Kliknij ikonę na górnym pasku lewym przyciskiem, aby przełączyć na następne wyjście; jeśli nie jest podłączone, ikona zmienia kolor na czerwony, a wyjście zostanie użyte, gdy tylko się połączy. Prawy przycisk otwiera to okno. Przeciągnij profil, aby zmienić kolejność (albo Alt+↑ i Alt+↓)."
 
 msgid "Add output profile"
 msgstr "Dodaj profil wyjścia"
@@ -168,6 +171,21 @@ msgstr "Nowy profil"
 
 msgid "%s — not connected"
 msgstr "%s — niepodłączone"
+
+msgid "Connect"
+msgstr "Połącz"
+
+msgid "Disconnect"
+msgstr "Rozłącz"
+
+msgid "Connecting…"
+msgstr "Łączenie…"
+
+msgid "Disconnecting…"
+msgstr "Rozłączanie…"
+
+msgid "%s: %s"
+msgstr "%s: %s"
 
 msgid "Edit"
 msgstr "Edytuj"

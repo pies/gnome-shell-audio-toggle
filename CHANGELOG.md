@@ -4,6 +4,12 @@
 
 - Headphone and soundbar icons are centred (they sat 1–2 px low).
 - The hover highlight round each icon is as wide as on the system's own icon-only buttons.
+- Bluetooth headphones match their profile in both modes: music (A2DP) and headset (HSP/HFP), which PipeWire names differently. Before, after a reconnect in headset mode a click skipped them.
+- The profile you chose is used again when its device reconnects (e.g. Bluetooth headphones that turned themselves off). A change made elsewhere, such as in Quick Settings, becomes the new choice.
+- A click no longer skips profiles whose device isn't connected: the icon turns red, and the device is used as soon as it connects.
+- Bluetooth headphones in headset mode (mono, call quality) show a yellow icon.
+- Hovering over a red or yellow icon shows a tooltip that says what is wrong and how to fix it.
+- Settings: a Connect or Disconnect button for each profile whose device is a paired Bluetooth device.
 
 ## 1.1 (2026-12-10)
 

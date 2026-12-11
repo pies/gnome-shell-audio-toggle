@@ -22,8 +22,14 @@ msgstr "Clever Audio Toggle：还没有输出配置"
 msgid "Clever Audio Toggle: the output in use is in no profile"
 msgstr "Clever Audio Toggle：当前输出不在任何配置中"
 
-msgid "None of the output profiles’ devices is connected"
-msgstr "输出配置中的设备均未连接"
+msgid "%s is not connected. It will be used as soon as it connects."
+msgstr "%s 未连接。连接后将立即使用。"
+
+msgid "%s is in headset mode: mono, call quality. Music mode is available in Settings → Sound."
+msgstr "%s 处于耳机通话模式：单声道，通话音质。音乐模式可在 设置 → 声音 中选择。"
+
+msgid "%s is in headset mode: mono, call quality. The connection offers no music mode now; turning the device off and on usually brings it back."
+msgstr "%s 处于耳机通话模式：单声道，通话音质。当前连接不提供音乐模式；关闭再打开设备通常可以恢复。"
 
 msgid "Clever Audio Toggle (input)"
 msgstr "Clever Audio Toggle（输入）"
@@ -34,14 +40,11 @@ msgstr "Clever Audio Toggle：还没有输入配置"
 msgid "Clever Audio Toggle: the input in use is in no profile"
 msgstr "Clever Audio Toggle：当前输入不在任何配置中"
 
-msgid "None of the input profiles’ devices is connected"
-msgstr "输入配置中的设备均未连接"
-
 msgid "Outputs"
 msgstr "输出"
 
-msgid "Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
-msgstr "左键点击顶栏图标可切换到下一个已连接的输出。右键点击会打开此窗口。拖动配置可更改顺序（或按 Alt+↑ 和 Alt+↓）。"
+msgid "Left-click the top-bar icon to switch to the next output; one that is not connected turns the icon red and is used once it connects. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
+msgstr "左键点击顶栏图标可切换到下一个输出；若该输出未连接，图标会变红，连接后将立即使用。右键点击会打开此窗口。拖动配置可更改顺序（或按 Alt+↑ 和 Alt+↓）。"
 
 msgid "Add output profile"
 msgstr "添加输出配置"
@@ -168,6 +171,21 @@ msgstr "新配置"
 
 msgid "%s — not connected"
 msgstr "%s — 未连接"
+
+msgid "Connect"
+msgstr "连接"
+
+msgid "Disconnect"
+msgstr "断开"
+
+msgid "Connecting…"
+msgstr "正在连接…"
+
+msgid "Disconnecting…"
+msgstr "正在断开…"
+
+msgid "%s: %s"
+msgstr "%s：%s"
 
 msgid "Edit"
 msgstr "编辑"

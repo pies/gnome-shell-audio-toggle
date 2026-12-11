@@ -22,3 +22,18 @@
     padding: 0;
     margin: 0;
 }
+
+/* The chosen profile's device is not connected: it is used once it connects. */
+#panel .panel-button .ninozaur-audio-toggle-icon .system-status-icon.ninozaur-audio-toggle-waiting {
+    color: #f66151;
+}
+
+/* Connected in a poor mode (Bluetooth headset mode: mono, call quality). */
+#panel .panel-button .ninozaur-audio-toggle-icon .system-status-icon.ninozaur-audio-toggle-poor {
+    color: #f6d32d;
+}
+
+/* The tooltip under the icon, in the style of the dash's labels, wrapped when long. */
+.ninozaur-audio-toggle-tip {
+    max-width: 22em;
+}

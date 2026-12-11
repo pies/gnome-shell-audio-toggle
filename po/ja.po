@@ -22,8 +22,14 @@ msgstr "Clever Audio Toggle: 出力プロファイルはまだありません"
 msgid "Clever Audio Toggle: the output in use is in no profile"
 msgstr "Clever Audio Toggle: 使用中の出力はどのプロファイルにもありません"
 
-msgid "None of the output profiles’ devices is connected"
-msgstr "出力プロファイルのデバイスはどれも接続されていません"
+msgid "%s is not connected. It will be used as soon as it connects."
+msgstr "%s は接続されていません。接続されるとすぐに使用されます。"
+
+msgid "%s is in headset mode: mono, call quality. Music mode is available in Settings → Sound."
+msgstr "%s はヘッドセットモードです：モノラル、通話品質。音楽モードは 設定 → サウンド で選べます。"
+
+msgid "%s is in headset mode: mono, call quality. The connection offers no music mode now; turning the device off and on usually brings it back."
+msgstr "%s はヘッドセットモードです：モノラル、通話品質。現在の接続には音楽モードがありません。デバイスの電源を入れ直すと、たいてい戻ります。"
 
 msgid "Clever Audio Toggle (input)"
 msgstr "Clever Audio Toggle (入力)"
@@ -34,14 +40,11 @@ msgstr "Clever Audio Toggle: 入力プロファイルはまだありません"
 msgid "Clever Audio Toggle: the input in use is in no profile"
 msgstr "Clever Audio Toggle: 使用中の入力はどのプロファイルにもありません"
 
-msgid "None of the input profiles’ devices is connected"
-msgstr "入力プロファイルのデバイスはどれも接続されていません"
-
 msgid "Outputs"
 msgstr "出力"
 
-msgid "Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
-msgstr "トップバーのアイコンを左クリックすると、接続されている次の出力に切り替わります。右クリックでこのウィンドウが開きます。プロファイルをドラッグすると順番を変更できます (Alt+↑ と Alt+↓ でも可)。"
+msgid "Left-click the top-bar icon to switch to the next output; one that is not connected turns the icon red and is used once it connects. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
+msgstr "トップバーのアイコンを左クリックすると、次の出力に切り替わります。接続されていない場合はアイコンが赤くなり、接続されるとすぐに使用されます。右クリックでこのウィンドウが開きます。プロファイルをドラッグすると順番を変更できます (Alt+↑ と Alt+↓ でも可)。"
 
 msgid "Add output profile"
 msgstr "出力プロファイルを追加"
@@ -168,6 +171,21 @@ msgstr "新しいプロファイル"
 
 msgid "%s — not connected"
 msgstr "%s — 未接続"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Disconnect"
+msgstr "切断"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "Disconnecting…"
+msgstr "切断中…"
+
+msgid "%s: %s"
+msgstr "%s: %s"
 
 msgid "Edit"
 msgstr "編集"

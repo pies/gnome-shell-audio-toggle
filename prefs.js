@@ -6,6 +6,7 @@ import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {Bluetooth, bluetoothAddress, errorText} from './bluetooth.js';
 import {KINDS, normSink, readProfiles} from './common.js';
 import {_, N_, LANGUAGES, useLanguage} from './i18n.js';
 
@@ -14,7 +15,7 @@ import {_, N_, LANGUAGES, useLanguage} from './i18n.js';
 const UI = {
     output: {
         title: N_('Outputs'),
-        description: N_('Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down).'),
+        description: N_('Left-click the top-bar icon to switch to the next output; one that is not connected turns the icon red and is used once it connects. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down).'),
         add: N_('Add output profile'),
         editTitle: N_('Edit output profile'),
         device: N_('Output'),
@@ -90,6 +91,8 @@ const UI = {
 Gio._promisify(Gio.Subprocess.prototype, 'communicate_utf8_async');
 
 const NAME_SAVE_DELAY_MS = 500;
+// After a Bluetooth device connects or disconnects, PipeWire needs a moment to add or remove it.
+const DEVICES_SETTLE_MS = 3000;
 
 // A short profile name for a device: "FiiO K3 Analogue Stereo" → "FiiO K3".
 function shortName(description) {
@@ -170,6 +173,12 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const page = new Adw.PreferencesPage();
         window.add(page);
+        this._bluetooth = new Bluetooth();
+        window.connect('close-request', () => {
+            this._bluetooth?.destroy();
+            this._bluetooth = null;
+            return false;
+        });
         this._fillPage(window, page).catch(logError);
     }
 
@@ -251,6 +260,26 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
             return false;
         });
 
+        // Bluetooth watches of the rows shown now; stopped when the rows are built again.
+        let unwatch = [];
+        let settleTimer = 0;
+        window.connect('close-request', () => {
+            if (settleTimer)
+                GLib.source_remove(settleTimer);
+            settleTimer = 0;
+            return false;
+        });
+        // A device came or went: list the devices again once PipeWire has caught up.
+        const rebuildSoon = () => {
+            if (settleTimer)
+                GLib.source_remove(settleTimer);
+            settleTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, DEVICES_SETTLE_MS, () => {
+                settleTimer = 0;
+                rebuild();
+                return GLib.SOURCE_REMOVE;
+            });
+        };
+
         // Takes the profile at `from` out and puts it at `to`.
         const move = async (from, to) => {
             if (from === to || from < 0 || from >= profiles.length || to < 0 || to >= profiles.length)
@@ -265,6 +294,8 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
             const {devices, error} = await listDevices(kindName);
             showProblem(error);
             rows.forEach(r => group.remove(r));
+            unwatch.forEach(stop => stop());
+            unwatch = [];
             const editors = [];
             rows = profiles.map((p, i) => this._row(p, i, devices, ui, kind.key, editors, {
                 save,
@@ -272,6 +303,10 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
                 move,
                 // Icons the other profiles in this list use.
                 iconsTaken: p => new Set(profiles.filter(x => x !== p).map(x => x.icon)),
+                bluetooth: this._bluetooth,
+                watch: (path, callback) => unwatch.push(this._bluetooth.watch(path, callback)),
+                rebuildSoon,
+                toast: text => window.add_toast(new Adw.Toast({title: text})),
                 remove: () => {
                     profiles.splice(i, 1);
                     save();
@@ -318,6 +353,47 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         return group;
     }
 
+    // Connect or Disconnect, for a profile whose device is a paired Bluetooth device. Hidden until
+    // BlueZ has said which device it is and whether it is connected.
+    _bluetoothButton(row, address, actions) {
+        const button = new Gtk.Button({valign: Gtk.Align.CENTER, visible: false});
+        row.add_suffix(button);
+        let device = null;
+        let busy = false;
+        const show = () => {
+            button.label = device.connected ? _('Disconnect') : _('Connect');
+            button.sensitive = !busy;
+        };
+        actions.bluetooth.find(address).then(found => {
+            if (!found)
+                return;
+            device = found;
+            actions.watch(device.path, connected => {
+                if (connected === device.connected)
+                    return;
+                device.connected = connected;
+                show();
+                // The row's device appears or goes "not connected" once PipeWire catches up.
+                actions.rebuildSoon();
+            });
+            show();
+            button.visible = true;
+        }).catch(logError);
+        button.connect('clicked', async () => {
+            busy = true;
+            button.sensitive = false;
+            button.label = device.connected ? _('Disconnecting…') : _('Connecting…');
+            const name = row.title;
+            try {
+                await (device.connected ? actions.bluetooth.disconnect(device.path) : actions.bluetooth.connect(device.path));
+            } catch (e) {
+                actions.toast(_('%s: %s').replace('%s', name).replace('%s', errorText(e)));
+            }
+            busy = false;
+            show();
+        });
+    }
+
     // A profile's row; its settings open in a dialog (the pencil button, or a click on the row).
     _row(p, i, devices, ui, dragKind, editors, actions) {
         const row = new Adw.ActionRow({title: p.name, use_markup: false, activatable: true});
@@ -340,6 +416,9 @@ export default class AudioTogglePrefs extends ExtensionPreferences {
         const edit = () => this._edit(row, rowIcon, p, choices, Math.max(sel, 0), ui, actions);
         editors.push(edit);
         row.connect('activated', edit);
+        const address = bluetoothAddress(p.sink);
+        if (address && actions.bluetooth)
+            this._bluetoothButton(row, address, actions);
         row.add_suffix(iconButton('document-edit-symbolic', _('Edit'), edit));
         row.add_suffix(iconButton('user-trash-symbolic', _('Remove'), () => actions.remove()));
 

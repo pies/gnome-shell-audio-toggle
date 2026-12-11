@@ -10,8 +10,14 @@ microphone.
   shows the profile in use.
 - The first time the settings open, every connected output is already there as a profile, named and
   with an icon: rename, reorder or remove them.
-- A click skips profiles whose device isn't connected, or whose port has nothing plugged in. The icon is faded when the device in use is in
-  none of the profiles.
+- A click also stops on a profile whose device isn't connected (or whose port has nothing plugged in): the
+  icon turns red, sound stays where it is, and the device is used as soon as it connects. The profile you
+  chose is also used again when its device reconnects, e.g. Bluetooth headphones that turned themselves off.
+- Bluetooth headphones in headset mode (mono, call quality) show a yellow icon. Hover over a red or yellow
+  icon for what is wrong and how to fix it.
+- The icon is faded when the device in use is in none of the profiles.
+- In the settings, a profile whose device is paired Bluetooth headphones or speakers has a Connect or
+  Disconnect button.
 - Each icon is used once per list, so the top-bar icon always tells which profile is on. There are
   icons for headphones, earbuds, several kinds of speakers and microphones, and numbered headphones
   and speakers (1–5) for several of the same kind.

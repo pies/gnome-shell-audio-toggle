@@ -9,9 +9,16 @@ export const KINDS = {
 };
 
 // PipeWire sometimes adds numeric suffixes to device names (".2", ".4"), so
-// names are compared without them.
+// names are compared without them. A Bluetooth device is named after its
+// address with colons in music mode (bluez_output.AC:80:0A:91:F0:82) and
+// with underscores and a suffix in headset mode (bluez_output.AC_80_0A_91_F0_82.1),
+// so the address is compared with underscores.
+const BLUEZ = /^(bluez_(?:output|input)\.)([0-9A-Fa-f]{2}(?:[:_][0-9A-Fa-f]{2}){5})/;
+
 export function normSink(name) {
-    return (name ?? '').replace(/\.\d+(?=\.|$)/g, '');
+    return (name ?? '')
+        .replace(BLUEZ, (_m, prefix, mac) => prefix + mac.replace(/:/g, '_').toUpperCase())
+        .replace(/\.\d+(?=\.|$)/g, '');
 }
 
 export function readProfiles(settings, kind = KINDS.output) {

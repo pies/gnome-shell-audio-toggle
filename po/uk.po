@@ -22,8 +22,14 @@ msgstr "Clever Audio Toggle: ще немає профілів виходу"
 msgid "Clever Audio Toggle: the output in use is in no profile"
 msgstr "Clever Audio Toggle: поточного виходу немає в жодному профілі"
 
-msgid "None of the output profiles’ devices is connected"
-msgstr "Жоден пристрій із профілів виходу не під’єднано"
+msgid "%s is not connected. It will be used as soon as it connects."
+msgstr "%s не підключено. Його буде використано, щойно воно підключиться."
+
+msgid "%s is in headset mode: mono, call quality. Music mode is available in Settings → Sound."
+msgstr "%s у режимі гарнітури: моно, якість дзвінка. Режим музики доступний у Параметри → Звук."
+
+msgid "%s is in headset mode: mono, call quality. The connection offers no music mode now; turning the device off and on usually brings it back."
+msgstr "%s у режимі гарнітури: моно, якість дзвінка. З’єднання зараз не пропонує режиму музики; зазвичай його повертає вимкнення й увімкнення пристрою."
 
 msgid "Clever Audio Toggle (input)"
 msgstr "Clever Audio Toggle (вхід)"
@@ -34,14 +40,11 @@ msgstr "Clever Audio Toggle: ще немає профілів входу"
 msgid "Clever Audio Toggle: the input in use is in no profile"
 msgstr "Clever Audio Toggle: поточного входу немає в жодному профілі"
 
-msgid "None of the input profiles’ devices is connected"
-msgstr "Жоден пристрій із профілів входу не під’єднано"
-
 msgid "Outputs"
 msgstr "Виходи"
 
-msgid "Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
-msgstr "Клацніть лівою кнопкою на значку у верхній панелі, щоб перемкнутися на наступний під’єднаний вихід. Права кнопка відкриває це вікно. Перетягніть профіль, щоб змінити порядок (або Alt+↑ і Alt+↓)."
+msgid "Left-click the top-bar icon to switch to the next output; one that is not connected turns the icon red and is used once it connects. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
+msgstr "Клацніть лівою кнопкою на значку у верхній панелі, щоб перемкнутися на наступний вихід; якщо його не під’єднано, значок стає червоним, а вихід буде використано, щойно він під’єднається. Права кнопка відкриває це вікно. Перетягніть профіль, щоб змінити порядок (або Alt+↑ і Alt+↓)."
 
 msgid "Add output profile"
 msgstr "Додати профіль виходу"
@@ -168,6 +171,21 @@ msgstr "Новий профіль"
 
 msgid "%s — not connected"
 msgstr "%s — не під’єднано"
+
+msgid "Connect"
+msgstr "Під’єднати"
+
+msgid "Disconnect"
+msgstr "Від’єднати"
+
+msgid "Connecting…"
+msgstr "Під’єднання…"
+
+msgid "Disconnecting…"
+msgstr "Від’єднання…"
+
+msgid "%s: %s"
+msgstr "%s: %s"
 
 msgid "Edit"
 msgstr "Редагувати"

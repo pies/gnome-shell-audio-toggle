@@ -26,7 +26,13 @@ msgstr ""
 msgid "Clever Audio Toggle: the output in use is in no profile"
 msgstr ""
 
-msgid "None of the output profiles’ devices is connected"
+msgid "%s is not connected. It will be used as soon as it connects."
+msgstr ""
+
+msgid "%s is in headset mode: mono, call quality. Music mode is available in Settings → Sound."
+msgstr ""
+
+msgid "%s is in headset mode: mono, call quality. The connection offers no music mode now; turning the device off and on usually brings it back."
 msgstr ""
 
 msgid "Clever Audio Toggle (input)"
@@ -38,16 +44,10 @@ msgstr ""
 msgid "Clever Audio Toggle: the input in use is in no profile"
 msgstr ""
 
-msgid "None of the input profiles’ devices is connected"
-msgstr ""
-
 msgid "Outputs"
 msgstr ""
 
-msgid ""
-"Left-click the top-bar icon to switch to the next connected output. Right-"
-"click opens this window. Drag a profile to change the order (or Alt+Up and "
-"Alt+Down)."
+msgid "Left-click the top-bar icon to switch to the next output; one that is not connected turns the icon red and is used once it connects. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
 msgstr ""
 
 msgid "Add output profile"
@@ -180,6 +180,21 @@ msgstr ""
 
 #, javascript-format
 msgid "%s — not connected"
+msgstr ""
+
+msgid "Connect"
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connecting…"
+msgstr ""
+
+msgid "Disconnecting…"
+msgstr ""
+
+msgid "%s: %s"
 msgstr ""
 
 msgid "Edit"

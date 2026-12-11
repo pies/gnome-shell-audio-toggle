@@ -22,8 +22,14 @@ msgstr "Clever Audio Toggle: ainda não há perfis de saída"
 msgid "Clever Audio Toggle: the output in use is in no profile"
 msgstr "Clever Audio Toggle: a saída em uso não está em nenhum perfil"
 
-msgid "None of the output profiles’ devices is connected"
-msgstr "Nenhum dispositivo dos perfis de saída está conectado"
+msgid "%s is not connected. It will be used as soon as it connects."
+msgstr "%s não está conectado. Será usado assim que se conectar."
+
+msgid "%s is in headset mode: mono, call quality. Music mode is available in Settings → Sound."
+msgstr "%s está no modo headset: mono, qualidade de chamada. O modo música está disponível em Configurações → Som."
+
+msgid "%s is in headset mode: mono, call quality. The connection offers no music mode now; turning the device off and on usually brings it back."
+msgstr "%s está no modo headset: mono, qualidade de chamada. A conexão não oferece o modo música agora; desligar e ligar o dispositivo costuma trazê-lo de volta."
 
 msgid "Clever Audio Toggle (input)"
 msgstr "Clever Audio Toggle (entrada)"
@@ -34,14 +40,11 @@ msgstr "Clever Audio Toggle: ainda não há perfis de entrada"
 msgid "Clever Audio Toggle: the input in use is in no profile"
 msgstr "Clever Audio Toggle: a entrada em uso não está em nenhum perfil"
 
-msgid "None of the input profiles’ devices is connected"
-msgstr "Nenhum dispositivo dos perfis de entrada está conectado"
-
 msgid "Outputs"
 msgstr "Saídas"
 
-msgid "Left-click the top-bar icon to switch to the next connected output. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
-msgstr "Clique com o botão esquerdo no ícone da barra superior para mudar para a próxima saída conectada. O botão direito abre esta janela. Arraste um perfil para mudar a ordem (ou Alt+↑ e Alt+↓)."
+msgid "Left-click the top-bar icon to switch to the next output; one that is not connected turns the icon red and is used once it connects. Right-click opens this window. Drag a profile to change the order (or Alt+Up and Alt+Down)."
+msgstr "Clique com o botão esquerdo no ícone da barra superior para mudar para a próxima saída; se ela não estiver conectada, o ícone fica vermelho e ela será usada assim que se conectar. O botão direito abre esta janela. Arraste um perfil para mudar a ordem (ou Alt+↑ e Alt+↓)."
 
 msgid "Add output profile"
 msgstr "Adicionar perfil de saída"
@@ -168,6 +171,21 @@ msgstr "Novo perfil"
 
 msgid "%s — not connected"
 msgstr "%s — não conectado"
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgid "Disconnecting…"
+msgstr "Desconectando…"
+
+msgid "%s: %s"
+msgstr "%s: %s"
 
 msgid "Edit"
 msgstr "Editar"
